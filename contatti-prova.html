@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+
+<html lang="it">
+
+
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>[PROVA] Contatti | Preventivo Consulenza ESG | EETRA Milano</title>
+
+  <meta name="description"
+
+    content="Contatta EETRA per una consulenza ESG su misura: ESG reporting, CSRD, carbon footprint, certificazioni LEED, BREEAM o B Corp. Sede a Milano, operiamo in tutta Italia.">
+
+  <link rel="preload" href="fonts/ronzino-regular.otf" as="font" type="font/otf" crossorigin>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/prova.css">
+
+  <link rel="icon" type="image/png" href="images/logos/eetra/graphiche-singole-01.png">
+
+</head>
+
+
+
+<body class="prova v2 bk">
+
+
+
+  <!-- NAV -->
+
+  <nav class="nav" id="nav" role="navigation">
+
+    <div class="nav__inner">
+
+      <a href="index-prova.html" class="nav__logo"><img
+
+          src="images/logos/eetra/bcorp-logo-bianco.svg" alt="EETRA logo"></a>
+
+      <ul class="nav__links" role="list">
+
+        <li><a href="chi-siamo-prova.html" class="nav__link">Chi siamo</a></li>
+
+        <li><a href="servizi-split-prova.html" class="nav__link">Servizi</a></li>
+
+        <li><a href="news-prova.html" class="nav__link">News</a></li>
+
+        <li><a href="contatti-prova.html" class="nav__link active">Contatti</a></li>
+
+      </ul>
+
+      <a href="contatti-prova.html" class="btn btn-primary nav__cta">Contattaci</a>
+
+      <button class="nav__hamburger" id="hamburger"
+
+        aria-label="Apri menu"><span></span><span></span><span></span></button>
+
+    </div>
+
+  </nav>
+
+  <div class="nav__mobile" id="mobileMenu">
+
+    <a href="chi-siamo-prova.html" class="nav__mobile-link">Chi siamo</a>
+
+    <a href="servizi-split-prova.html" class="nav__mobile-link">Servizi</a>
+
+    <a href="news-prova.html" class="nav__mobile-link">News</a>
+
+    <a href="contatti-prova.html" class="nav__mobile-link">Contatti</a>
+
+    <div class="nav__mobile-cta"><a href="#contact-form" class="btn btn-primary">Scrivi a EETRA</a></div>
+
+  </div>
+
+
+
+  <!-- PAGE HERO -->
+
+  <section class="page-hero bk-head">
+
+    <div class="container">
+
+      <div class="sec-label sec-label--lt"><span>Contatti</span></div>
+
+      <h1 class="page-hero__title fade-up">
+
+        Contattaci per una consulenza ESG: CSRD, carbon footprint e certificazioni
+
+      </h1>
+
+      <p class="page-hero__sub fade-up delay-1">
+
+        Il team EETRA è a disposizione per una prima valutazione gratuita del tuo percorso ESG. Rispondiamo entro 24 ore
+
+        lavorative.
+
+      </p>
+
+    </div>
+
+  </section>
+
+  <figure class="bk-head-media"><img src="images/sections/prova/cp/montagne-nebbia.jpg" alt=""></figure>
+
+
+
+
+
+  <!-- ============================================================
+
+     NEWSLETTER
+
+     ============================================================ -->
+
+  <section
+
+    class="pv-brand-band pv-brand-band--light">
+
+    <div class="container" style="position:relative;z-index:1">
+
+      <div class="pv-glass pv-glass--panel" style="text-align:center; max-width:760px; margin:0 auto;">
+
+        <div class="sec-label" style="justify-content:center; margin-bottom:1.5rem"><span>Newsletter
+
+            EETRA</span></div>
+
+        <h2
+
+          style="font-family:var(--font-serif);font-size:clamp(2rem,4vw,3.2rem);font-weight: 300;color:var(--off-white);letter-spacing:-0.025em;line-height:var(--lh-snug);margin-bottom:1.25rem">
+
+          Restiamo in contatto<br><em style="color:var(--green-pale);font-style:italic">le novità di EETRA</em>
+
+        </h2>
+
+        <p
+
+          style="font-size:1.0625rem;color:var(--muted-lt);line-height:var(--lh-text);margin-bottom:2.5rem;max-width:520px;margin-left:auto;margin-right:auto">
+
+          Progetti, eventi, aggiornamenti normativi e approfondimenti sulla transizione rigenerativa. Niente spam.
+
+        </p>
+
+        <form id="newsletterForm" class="nl-form" onsubmit="handleNewsletter(event)">
+
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <div class="form-group"><label for="nl-nome" class="form-lbl">Nome *</label><input type="text" id="nl-nome" name="nome" class="form-input" required autocomplete="given-name" placeholder="Mario"></div>
+          <div class="form-group"><label for="nl-cognome" class="form-lbl">Cognome *</label><input type="text" id="nl-cognome" name="cognome" class="form-input" required autocomplete="family-name" placeholder="Rossi"></div>
+          <div class="form-group nl-field--wide"><label for="nl-azienda" class="form-lbl">Azienda</label><input type="text" id="nl-azienda" name="azienda" class="form-input" autocomplete="organization" placeholder="Nome dell'azienda"></div>
+          <div class="form-group nl-field--wide"><label for="nl-email" class="form-lbl">Email *</label><input type="email" id="nl-email" name="email" class="form-input" required autocomplete="email" placeholder="mario.rossi@azienda.it"></div>
+
+          <button type="submit" class="btn btn-primary nl-submit">
+
+            Iscriviti <span class="arrow">&#8594;</span>
+
+          </button>
+
+        </form>
+
+        <div class="bk-follow">
+          <a class="btn btn-outline-dk" href="https://www.linkedin.com/company/42906742/" target="_blank" rel="noopener"><svg class="li-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> Seguici su LinkedIn <span class="arrow">→</span></a>
+        </div>
+
+        <div id="nlSuccess"
+
+          style="display:none;margin-top:1.5rem;padding:1rem 1.5rem;background:rgba(117, 255, 158,0.2);border:1px solid rgba(117, 255, 158,0.5);border-radius:var(--r-md);color:var(--green-pale);font-size:1rem">
+
+          &#10003; Quasi fatto: ti abbiamo inviato un&#8217;email, conferma l&#8217;iscrizione con il link che trovi dentro.
+
+        </div>
+
+        <p style="margin-top:1.25rem;font-size:0.8125rem;color:var(--muted-lt)">
+
+          Puoi disiscriverti in qualsiasi momento. <a href="#"
+
+            style="color:var(--green-pale);text-decoration:underline">Privacy Policy</a>.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ============================================================
+
+     CONTACT MAIN
+
+     ============================================================ -->
+
+  <section class="section th-cream" id="contact-form" aria-label="Modulo di contatto">
+
+    <div class="container">
+
+      <div class="contact-grid">
+
+
+
+        <!-- FORM -->
+
+        <div class="fade-up">
+
+          <div class="sec-label"><span>Scrivi a EETRA</span></div>
+
+          <h2 class="t-h2 mb-6" style="color:var(--dark)">
+
+            Parla con i nostri<br>esperti ESG
+
+          </h2>
+
+
+
+          <form id="contactForm" novalidate action="https://formsubmit.co/ajax/l.scocchi@eetra.it" method="POST"
+
+            onsubmit="handleSubmit(event)">
+
+
+
+            <!-- Configurazione FormSubmit -->
+
+            <input type="hidden" name="_subject" value="Nuovo messaggio di contatto - EETRA">
+
+            <input type="hidden" name="_honey" style="display:none">
+
+            <input type="hidden" name="_template" value="table">
+
+
+
+            <div class="grid-2" style="gap:1.25rem; margin-bottom:0">
+
+              <div class="form-group">
+
+                <label for="nome" class="form-lbl">Nome *</label>
+
+                <input type="text" id="nome" name="nome" class="form-input" placeholder="Mario" required
+
+                  autocomplete="given-name">
+
+              </div>
+
+              <div class="form-group">
+
+                <label for="cognome" class="form-lbl">Cognome *</label>
+
+                <input type="text" id="cognome" name="cognome" class="form-input" placeholder="Rossi" required
+
+                  autocomplete="family-name">
+
+              </div>
+
+            </div>
+
+
+
+            <div class="form-group">
+
+              <label for="azienda" class="form-lbl">Azienda</label>
+
+              <input type="text" id="azienda" name="azienda" class="form-input" placeholder="Nome dell'azienda"
+
+                autocomplete="organization">
+
+            </div>
+
+
+
+            <div class="grid-2" style="gap:1.25rem; margin-bottom:0">
+
+              <div class="form-group">
+
+                <label for="email" class="form-lbl">Email *</label>
+
+                <input type="email" id="email" name="email" class="form-input" placeholder="mario.rossi@azienda.it"
+
+                  required autocomplete="email">
+
+              </div>
+
+              <div class="form-group">
+
+                <label for="telefono" class="form-lbl">Telefono</label>
+
+                <input type="tel" id="telefono" name="telefono" class="form-input" placeholder="+39 02..."
+
+                  autocomplete="tel">
+
+              </div>
+
+            </div>
+
+
+
+            <div class="form-group">
+
+              <label for="servizio" class="form-lbl">Servizio di interesse</label>
+
+              <select id="servizio" name="servizio" class="form-select">
+
+                <option value="" disabled selected>Seleziona un servizio…</option>
+
+                <optgroup label="Company Atlas">
+
+                  <option value="esg-reporting">ESG Reporting CSRD / ESRS</option>
+
+                  <option value="carbon-footprint">Carbon Footprint Scope 1-2-3</option>
+
+                  <option value="bilancio-sostenibilita">Bilancio di Sostenibilità</option>
+
+                  <option value="bcorp">Certificazione B Corp</option>
+
+                  <option value="tassonomia-ue">Tassonomia UE e DNSH</option>
+
+                  <option value="fractional-esg">Fractional ESG Manager</option>
+
+                  <option value="materialita">Analisi di Materialità</option>
+
+                </optgroup>
+
+                <optgroup label="Positive Impact">
+
+                  <option value="lca">Analisi LCA e Carbon Footprint di Prodotto</option>
+
+                  <option value="epd">EPD Dichiarazione Ambientale</option>
+
+                  <option value="cbam">Supporto CBAM</option>
+
+                  <option value="cam">Conformità CAM</option>
+
+                  <option value="c2c">Certificazione Cradle to Cradle</option>
+
+                </optgroup>
+
+                <optgroup label="Environmental Intelligence">
+
+                  <option value="leed">Certificazione LEED</option>
+
+                  <option value="breeam">Certificazione BREEAM</option>
+
+                  <option value="well">WELL Building Standard</option>
+
+                  <option value="gresb">GRESB Assessment</option>
+
+                  <option value="crrem">CRREM Energy Modeling</option>
+
+                </optgroup>
+
+                <optgroup label="Innovation Engine">
+
+                  <option value="aria">ARIA Air Quality</option>
+
+                  <option value="material-library">Material Library</option>
+
+                  <option value="carbon-digital-twin">Carbon Digital Twin</option>
+
+                  <option value="tiaki">TIAKI Logistics</option>
+
+                </optgroup>
+
+                </optgroup>
+
+                <option value="altro">Altro / Non so ancora</option>
+
+              </select>
+
+            </div>
+
+
+
+            <div class="form-group">
+
+              <label for="messaggio" class="form-lbl">Messaggio *</label>
+
+              <textarea id="messaggio" name="messaggio" class="form-textarea"
+
+                placeholder="Descrivi brevemente la tua azienda, la dimensione e le esigenze ESG su cui vorresti un supporto…"
+
+                required></textarea>
+
+            </div>
+
+
+
+            <div class="form-group">
+
+              <div class="form-check">
+
+                <input type="checkbox" id="privacy" name="privacy" required>
+
+                <label for="privacy">
+
+                  Ho letto e accetto la <a href="#">Privacy Policy</a> di EETRA Srl SB. Acconsento al trattamento dei
+
+                  miei dati personali per ricevere una risposta alla mia richiesta di contatto. *
+
+                </label>
+
+              </div>
+
+            </div>
+
+
+
+            <div class="form-group" style="margin-bottom:0">
+
+              <div class="form-check" style="margin-bottom:1.5rem">
+
+                <input type="checkbox" id="newsletter" name="newsletter">
+
+                <label for="newsletter">
+
+                  Desidero ricevere aggiornamenti normativi ESG, news e approfondimenti da EETRA (newsletter mensile).
+
+                </label>
+
+              </div>
+
+              <button type="submit" class="btn btn-primary w-full" id="submitBtn"
+
+                style="justify-content:center; padding:1rem; font-size:1rem">
+
+                Invia richiesta <span class="arrow">→</span>
+
+              </button>
+
+            </div>
+
+
+
+            <!-- Success message (hidden by default) -->
+
+            <div id="formSuccess"
+
+              style="display:none; margin-top:1.5rem; padding:1.5rem; background:rgba(117, 255, 158,0.1); border:1px solid rgba(117, 255, 158,0.3); border-radius:var(--r-md)">
+
+              <p
+
+                style="font-family:var(--font-serif); font-size:1.1rem; color:var(--dark); font-weight: 300; line-height: var(--lh-snug); margin-bottom:0.5rem">
+
+                ✓ Messaggio inviato con successo!</p>
+
+              <p style="font-size:0.9rem; color:var(--muted-dk)">Grazie per averci contattato.</p>
+
+            </div>
+
+          </form>
+
+        </div>
+
+
+
+        <!-- SIDEBAR INFO -->
+
+        <div class="contact-info fade-up delay-1">
+
+          <div class="sec-label" style="margin-bottom:0"><span>Dove siamo</span></div>
+
+          <h2
+
+            style="font-family:var(--font-serif); font-size:1.75rem; font-weight: 300; color:var(--dark); letter-spacing:-0.015em; margin:1.25rem 0 0.5rem">
+
+            EETRA Srl SB</h2>
+
+          <p style="font-size:0.9375rem; color:var(--muted-dk); margin-bottom:2rem; line-height:var(--lh-text)">Società Benefit e B Corp certificata. Consulenza ESG.</p>
+
+
+
+          <div class="contact-info__item">
+
+            <img src="images/icone-eetra/prova/luogo-lt.svg" alt="Posizione" width="24" height="24"
+
+              class="contact-info__icon">
+
+            <div>
+
+              <p class="contact-info__lbl">Sede operativa di Milano</p>
+
+              <p class="contact-info__val">Via Sansovino 23<br>20133 Milano (MI), Italia</p>
+
+            </div>
+
+          </div>
+
+          <div class="contact-info__item">
+            <img src="images/icone-eetra/prova/luogo-lt.svg" alt="Posizione" width="24" height="24"
+              class="contact-info__icon">
+            <div>
+              <p class="contact-info__lbl">Sede operativa di Cagliari</p>
+              <p class="contact-info__val">Viale Regina Margherita 33<br>09125 Cagliari (CA), Italia</p>
+            </div>
+          </div>
+
+          <div class="contact-info__item">
+
+            <img src="images/icone-eetra/prova/luogo-lt.svg" alt="Posizione" width="24" height="24"
+
+              class="contact-info__icon">
+
+            <div>
+
+              <p class="contact-info__lbl">Sede legale</p>
+
+              <p class="contact-info__val">Via Sansovino 3<br>20133 Milano (MI), Italia</p>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="contact-info__item">
+
+            <img src="images/icone-eetra/prova/mail-lt.svg" alt="Email" width="24" height="24"
+
+              class="contact-info__icon">
+
+            <div>
+
+              <p class="contact-info__lbl">Email generale</p>
+
+              <p class="contact-info__val">
+
+                <a href="mailto:info@eetra.it">info@eetra.it</a>
+
+              </p>
+
+            </div>
+
+          </div>
+
+
+
+
+
+          <!-- B Corp badge -->
+
+          <div
+
+            style="margin-top:2.5rem; display:flex; align-items:center; gap:1.25rem">
+
+            <img class="ct-bcorp__mark" src="images/logos/certifications/b-corp-antracite.png" alt="Certified B Corporation" width="213" height="358">
+
+
+            <div>
+
+              <p style="font-family:var(--font-serif); font-size:1rem; font-weight: 300; line-height: var(--lh-snug); color:var(--dark)">B Corp
+
+                Certificata</p>
+
+              <p style="font-size:0.875rem; color:var(--muted-dk)">Punteggio 86,7 — Società Benefit</p>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- Services quick links -->
+
+          <div
+
+            style="margin-top:2.5rem">
+
+            <p
+
+              style="font-size:0.85rem; font-weight:500; color:var(--eetra-antracite); margin-bottom:.5rem">
+
+              Servizi più richiesti</p>
+
+            <div style="display:flex; flex-direction:column; gap:0.5rem">
+
+              <a href="servizi-split-prova.html#company-atlas"
+
+                style="font-size:0.9rem; color:var(--dark); padding:0.5rem 0; border-bottom:1px solid var(--border-lt); display:flex; justify-content:space-between; align-items:center; transition:color var(--tr)">
+
+                ESG Reporting CSRD <span style="color:var(--green)">→</span>
+
+              </a>
+
+              <a href="servizi-split-prova.html#company-atlas"
+
+                style="font-size:0.9rem; color:var(--dark); padding:0.5rem 0; border-bottom:1px solid var(--border-lt); display:flex; justify-content:space-between; align-items:center">
+
+                Certificazione B Corp <span style="color:var(--green)">→</span>
+
+              </a>
+
+              <a href="servizi-split-prova.html#environmental-intelligence"
+
+                style="font-size:0.9rem; color:var(--dark); padding:0.5rem 0; display:flex; justify-content:space-between; align-items:center">
+
+                Certificazione LEED / BREEAM <span style="color:var(--green)">→</span>
+
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ============================================================
+
+     MAP PLACEHOLDER
+
+     ============================================================ -->
+
+  <section class="section bk-offices" aria-label="Le nostre sedi">
+    <div class="container">
+      <div class="sec-label"><span>Le nostre sedi</span></div>
+      <div class="bk-offices__grid">
+        <article class="bk-office">
+          <h3 class="bk-office__city">Milano</h3>
+          <p class="bk-office__addr">Via Sansovino 23<br>20133 Milano (MI)</p>
+          <div class="bk-office__map"><iframe src="https://maps.google.com/maps?q=Via%20Sansovino%2023%2C%2020133%20Milano&z=15&output=embed" title="Mappa della sede di Milano" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <a href="https://maps.google.com/?q=Via+Sansovino+23,+20133+Milano" target="_blank" rel="noopener" class="v2-link">Apri in Google Maps <span class="arrow">→</span></a>
+        </article>
+        <article class="bk-office">
+          <h3 class="bk-office__city">Cagliari</h3>
+          <p class="bk-office__addr">Viale Regina Margherita 33<br>09125 Cagliari (CA)</p>
+          <div class="bk-office__map"><iframe src="https://maps.google.com/maps?q=Viale%20Regina%20Margherita%2033%2C%2009125%20Cagliari&z=15&output=embed" title="Mappa della sede di Cagliari" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <a href="https://maps.google.com/?q=Viale+Regina+Margherita+33,+09125+Cagliari" target="_blank" rel="noopener" class="v2-link">Apri in Google Maps <span class="arrow">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+  <!-- ============================================================
+
+     WHY CONTACT EETRA
+
+     ============================================================ -->
+
+  <section class="section v2-light" aria-label="Perché scegliere EETRA">
+
+    <div class="container">
+
+      <div class="sec-label sec-label--lt"><span>Perché EETRA</span></div>
+
+      <h2 class="t-h2 mb-8 fade-up">Prima consulenza gratuita.<br>Risposta garantita in 24h.</h2>
+
+      <div class="why-grid fade-up">
+
+        <div class="why-item">
+
+          <div class="why-num">24h</div>
+
+          <h3 class="why-title">Risposta garantita</h3>
+
+          <p class="why-text">Il team EETRA risponde entro 24 ore lavorative. Per le richieste urgenti siamo disponibili
+
+            direttamente via telefono durante gli orari d'ufficio.</p>
+
+        </div>
+
+        <div class="why-item">
+
+          <div class="why-num">Free</div>
+
+          <h3 class="why-title">Prima consulenza gratuita</h3>
+
+          <p class="why-text">La prima valutazione del tuo percorso ESG è sempre gratuita. Ascoltiamo le tue esigenze e
+
+            proponiamo la soluzione più adatta alla tua azienda.</p>
+
+        </div>
+
+        <div class="why-item">
+
+          <div class="why-num">86,7</div>
+
+          <h3 class="why-title">B Corp certificata</h3>
+
+          <p class="why-text">Siamo una Società Benefit certificata B Corp. Ogni consulenza che offriamo riflette i
+
+            valori che applichiamo ogni giorno nella nostra azienda.</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- FOOTER -->
+
+  <footer class="footer" role="contentinfo">
+
+    <div class="container">
+
+      <div class="footer__grid">
+
+
+
+        <!-- Col 1: Logo + Info -->
+
+        <div>
+
+          <img src="images/logos/eetra/graphiche-singole-02.png" alt="EETRA" class="footer__logo-img"
+
+            onerror="this.onerror=null;this.src='images/logos/eetra/eetra-logo.png'">
+
+          <p class="footer__tagline">
+
+            Società di consulenza ESG certificata B Corp. Guidiamo aziende e PMI nella transizione rigenerativa.
+
+          </p>
+
+          <div class="footer__contact-row">
+
+            <img src="images/icone-eetra/prova/luogo-dk.svg" alt="" style="width:16px;height:16px;flex-shrink:0">
+
+            <span>Via Sansovino 23, 20133 Milano</span>
+          </div>
+
+          <div class="footer__contact-row">
+
+            <img src="images/icone-eetra/prova/luogo-dk.svg" alt="" style="width:16px;height:16px;flex-shrink:0">
+
+            <span>Viale Regina Margherita 33, 09125 Cagliari</span>
+
+          </div>
+
+          <div class="footer__contact-row">
+
+            <img src="images/icone-eetra/prova/mail-dk.svg" alt="" style="width:16px;height:16px;flex-shrink:0">
+
+            <a href="mailto:info@eetra.it">info@eetra.it</a>
+
+          </div>
+
+          <div class="footer__contact-row">
+
+            <img src="images/icone-eetra/prova/telefono-dk.svg" alt="" style="width:16px;height:16px;flex-shrink:0">
+
+            <a href="tel:+390225565011">+39 02 25565011</a>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- Col 2: Navigation -->
+
+        <div>
+
+          <p class="footer__col-ttl">Navigazione</p>
+
+          <nav class="footer__nav" aria-label="Footer navigation">
+
+            <a href="chi-siamo-prova.html">Chi siamo</a>
+
+            <a href="servizi-split-prova.html">Servizi ESG</a>
+
+            <a href="news-prova.html">News</a>
+
+            <a href="contatti-prova.html">Contatti</a>
+
+          </nav>
+
+        </div>
+
+
+
+        <!-- Col 3: Servizi -->
+
+        <div>
+
+          <p class="footer__col-ttl">Servizi principali</p>
+
+          <nav class="footer__nav" aria-label="Footer servizi">
+
+            <a href="servizi-split-prova.html#company-atlas">Company Atlas</a>
+
+            <a href="servizi-split-prova.html#positive-impact">Positive Impact</a>
+
+            <a href="servizi-split-prova.html#environmental-intelligence">Environmental Intelligence</a>
+
+            <a href="servizi-split-prova.html#innovation-engine">Innovation Engine</a>
+
+          </nav>
+
+        </div>
+
+
+
+        <!-- Col 4: Certificazioni -->
+
+        <div>
+
+          <p class="footer__col-ttl">Certificazioni</p>
+
+          <div class="footer__cert-row">
+
+            <img class="footer__cert-img"
+
+              src="images/logos/certifications/b-corp-bianco.png" alt="B Corp Certified">
+
+            <img class="footer__cert-img footer__cert-img--wide" src="images/logos/certifications/dnv-uni-pdr125-bianco.png" alt="Certificazione DNV UNI/PdR 125:2022 Parità di genere" width="1150" height="552">
+
+          </div>
+
+          <p style="font-size:0.8375rem; margin-top:1.25rem; line-height:var(--lh-text); color:var(--muted-lt)">
+
+            EETRA Srl SB — Società Benefit<br>         
+            P.IVA e C.F. 11669200963<br>
+            REA MI-2618110
+          </p>
+
+        </div>
+
+
+
+      </div>
+
+
+
+      <!-- Bottom bar -->
+
+      <div class="footer__bottom">
+
+        <span class="footer__copy">© 2026 EETRA Srl SB — Tutti i diritti riservati</span>
+
+        <div class="footer__legal">
+
+          <a href="#">Privacy Policy</a>
+
+          <a href="#">Cookie Policy</a>
+
+          <a href="#">Note legali</a>
+
+        </div>
+
+      </div>
+
+      <div class="v2-footer-mark" aria-hidden="true"><img src="images/logos/eetra/graphiche-singole-02.png" alt=""></div>
+    </div>
+
+  </footer>
+
+
+
+  <script>
+
+    async function handleSubmit(e) {
+
+      e.preventDefault();
+
+      const form = document.getElementById('contactForm');
+
+      const btn = document.getElementById('submitBtn');
+
+      const success = document.getElementById('formSuccess');
+
+
+
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+
+
+
+      btn.disabled = true;
+
+      btn.innerHTML = 'Invio in corso… <span class="arrow">↻</span>';
+
+
+
+      try {
+
+        const response = await fetch(form.action, {
+
+          method: 'POST',
+
+          headers: { 'Accept': 'application/json' },
+
+          body: new FormData(form)
+
+        });
+
+
+
+        const data = await response.json();
+
+
+
+        if (response.ok && data.success === 'true') {
+          // the 'newsletter' box in the contact form also subscribes (Mailchimp sends the confirmation email)
+          if (form.newsletter && form.newsletter.checked && form.email) {
+            fetch('api/newsletter.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: form.email.value, fonte: 'modulo-contatti' }) }).catch(() => {});
+          }
+
+          success.style.display = 'block';
+
+          success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+          form.reset();
+
+          btn.disabled = false;
+
+          btn.innerHTML = 'Invia richiesta <span class="arrow">→</span>';
+
+        } else {
+
+          throw new Error(data.message || 'Errore durante l\'invio');
+
+        }
+
+      } catch (err) {
+
+        btn.disabled = false;
+
+        btn.innerHTML = 'Invia richiesta <span class="arrow">→</span>';
+
+        alert('Si è verificato un problema durante l\'invio. Prova a inviarci un\'email direttamente a info@eetra.it');
+
+        console.error('FormSubmit error:', err);
+
+      }
+
+    }
+
+
+
+    function handleNewsletter(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('button[type=submit]');
+      const label = btn.innerHTML;
+      const ok = document.getElementById('nlSuccess');
+      let err = document.getElementById('nlError');
+      if (!err) { err = document.createElement('p'); err.id = 'nlError'; err.setAttribute('role', 'alert'); err.style.cssText = 'margin-top:1rem;font-size:.9rem;color:#ffb4a8'; ok.after(err); }
+      err.textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'Iscrizione…';
+      fetch('api/newsletter.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: form.email.value, nome: form.nome.value, cognome: form.cognome.value, azienda: form.azienda.value, website: form.website ? form.website.value : '', fonte: 'contatti' })
+      })
+        .then(r => r.json().catch(() => ({})).then(j => ({ status: r.status, j })))
+        .then(({ status, j }) => {
+          if (!j.ok) throw new Error(j.error || 'Iscrizione non riuscita. Riprova più tardi o scrivici a info@eetra.it.');
+          ok.style.display = 'block';
+          form.style.display = 'none';
+        })
+        .catch(x => { err.textContent = x.message || 'Iscrizione non riuscita. Riprova più tardi.'; btn.disabled = false; btn.innerHTML = label; });
+    }
+
+  </script>
+
+  <script src="js/main.js"></script>
+
+  <script src="js/prova.js"></script>
+
+</body>
+
+
+
+</html>

@@ -1,3 +1,4 @@
+var __SITE_BASE = (document.currentScript && new URL('../', document.currentScript.src).href) || '/';
 /* =========================================================
    EETRA Blog Manager — PHP Backend Edition
    ========================================================= */
@@ -40,7 +41,7 @@ const BM = (() => {
       }
       
       // Fallback: fetch static JSON directly
-      const fallbackUrl = '/data/blog.json';
+      const fallbackUrl = __SITE_BASE + 'data/blog.json';
       const fallbackRes = await fetch(fallbackUrl);
       if (!fallbackRes.ok) {
         throw new Error('Impossibile caricare i dati statici.');
@@ -191,7 +192,7 @@ const BM = (() => {
 
   /** All published posts, newest first */
   async function getPosts() {
-    const json = await request('/api/list.php?type=blog');
+    const json = await request(__SITE_BASE + 'api/list.php?type=blog');
     const posts = json.posts || [];
     return posts
       .filter(p => p.pubblicato !== false);
@@ -199,7 +200,7 @@ const BM = (() => {
 
   /** All posts including drafts (admin) */
   async function getAllPosts() {
-    const json = await request('/api/list.php?type=blog');
+    const json = await request(__SITE_BASE + 'api/list.php?type=blog');
     return json.posts || [];
   }
 
@@ -229,7 +230,7 @@ const BM = (() => {
       formData.append('removeCover', '1');
     }
 
-    const json = await request('/api/upload.php', {
+    const json = await request(__SITE_BASE + 'api/upload.php', {
       method: 'POST',
       body: formData
     });
@@ -242,7 +243,7 @@ const BM = (() => {
   }
 
   async function deletePost(id) {
-    await request('/api/delete.php', {
+    await request(__SITE_BASE + 'api/delete.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id, cms_type: 'blog' })

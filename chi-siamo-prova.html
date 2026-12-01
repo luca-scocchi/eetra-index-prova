@@ -1,0 +1,3358 @@
+﻿<!DOCTYPE html>
+
+<html lang="it">
+
+
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>[PROVA] Chi Siamo | EETRA – Consulenza ESG B Corp Certificata</title>
+
+  <meta name="description"
+
+    content="EETRA è una Società Benefit certificata B Corp con sede a Milano. Scopri il team di esperti ESG, le certificazioni e la nostra missione rigenerativa.">
+
+  <link rel="preload" href="fonts/ronzino-regular.otf" as="font" type="font/otf" crossorigin>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/prova.css">
+
+  <link rel="icon" type="image/png" href="images/logos/eetra/graphiche-singole-01.png">
+
+  <style>
+
+    /* ---- Report card ---- */
+
+    .report-card {
+
+      background: var(--dark-2);
+
+      border: 1px solid var(--border-dk);
+
+      border-radius: var(--r-lg);
+
+      overflow: hidden;
+
+      display: flex;
+
+      flex-direction: column;
+
+      transition: all var(--tr);
+
+    }
+
+
+
+    .report-card:hover {
+
+      transform: translateY(-4px);
+
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+
+      border-color: rgba(117, 255, 158, 0.4);
+
+    }
+
+
+
+    .report-card__cover {
+
+      aspect-ratio: 3/4;
+
+      background: var(--dark-3);
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      position: relative;
+
+      overflow: hidden;
+
+      border-bottom: 1px solid var(--border-dk);
+
+    }
+
+
+
+    .report-card__cover img {
+
+      width: 100%;
+
+      height: 100%;
+
+      object-fit: cover;
+
+      transition: transform var(--tr-slow);
+
+    }
+
+
+
+    .report-card:hover .report-card__cover img {
+
+      transform: scale(1.04);
+
+    }
+
+
+
+    .report-card__cover-placeholder {
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 1rem;
+
+      padding: 2rem;
+
+      text-align: center;
+
+      width: 100%;
+
+      height: 100%;
+
+    }
+
+
+
+    .report-card__cover-year {
+
+      font-family: var(--font-serif);
+
+      font-size: clamp(3rem, 6vw, 5.5rem);
+
+      font-weight: 400;
+
+      line-height: var(--lh-tight);
+
+      color: var(--green-pale);
+
+    }
+
+
+
+    .report-card__cover-label {
+
+      font-size: 0.725rem;
+
+      font-weight: 700;
+
+      letter-spacing: 0.16em;
+
+      text-transform: uppercase;
+
+      color: var(--muted-lt);
+
+    }
+
+
+
+    .report-card__cover-bar {
+
+      position: absolute;
+
+      bottom: 0;
+
+      left: 0;
+
+      right: 0;
+
+      height: 4px;
+
+      background: linear-gradient(90deg, var(--green), var(--green-pale));
+
+    }
+
+
+
+    .report-card__body {
+
+      padding: 1.75rem;
+
+      flex: 1;
+
+      display: flex;
+
+      flex-direction: column;
+
+    }
+
+
+
+    .report-card__score {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 0.5rem;
+
+      margin-bottom: 1rem;
+
+    }
+
+
+
+    .report-card__score-val {
+
+      font-family: var(--font-serif);
+
+      font-size: 1.5rem;
+
+      font-weight: 400;
+
+      color: var(--green-pale);
+
+      line-height: var(--lh-tight);
+
+    }
+
+
+
+    .report-card__score-lbl {
+
+      font-size: 0.7rem;
+
+      font-weight: 700;
+
+      letter-spacing: 0.1em;
+
+      text-transform: uppercase;
+
+      color: var(--muted-lt);
+
+    }
+
+
+
+    .report-card__title {
+
+      font-family: var(--font-serif);
+
+      font-size: 1.15rem;
+
+      font-weight: 300;
+
+      color: var(--off-white);
+
+      margin-bottom: 0.75rem;
+
+      letter-spacing: -0.01em;
+
+    }
+
+
+
+    .report-card__desc {
+
+      font-size: 0.9rem;
+
+      color: var(--muted-lt);
+
+      line-height: var(--lh-text);
+
+      flex: 1;
+
+      margin-bottom: 1.5rem;
+
+    }
+
+
+
+    .report-card__actions {
+
+      display: flex;
+
+      gap: 0.75rem;
+
+      flex-wrap: wrap;
+
+    }
+
+
+
+    /* ---- Governance section: compact sub-sections ---- */
+
+    /* 4-col grid for Relazioni (smaller cards) */
+
+    .grid-4-reports {
+
+      display: grid;
+
+      grid-template-columns: repeat(4, 1fr);
+
+      gap: 1.5rem;
+
+    }
+
+
+
+    @media (max-width: 1200px) {
+
+      .grid-4-reports {
+
+        grid-template-columns: repeat(3, 1fr);
+
+      }
+
+    }
+
+
+
+    @media (max-width: 768px) {
+
+      .grid-4-reports {
+
+        grid-template-columns: repeat(2, 1fr);
+
+      }
+
+    }
+
+
+
+    @media (max-width: 480px) {
+
+      .grid-4-reports {
+
+        grid-template-columns: 1fr;
+
+      }
+
+    }
+
+
+
+    /* Smaller cover for compact relazioni cards */
+
+    .grid-4-reports .report-card__cover {
+
+      aspect-ratio: 3/4;
+
+    }
+
+
+
+    .grid-4-reports .report-card__cover-year {
+
+      font-size: clamp(2rem, 4vw, 3.5rem);
+
+    }
+
+
+
+    .grid-4-reports .report-card__body {
+
+      padding: 1.25rem;
+
+    }
+
+
+
+    .grid-4-reports .report-card__title {
+
+      font-size: 1rem;
+
+    }
+
+
+
+    .grid-4-reports .report-card__desc {
+
+      font-size: 0.825rem;
+
+      margin-bottom: 1rem;
+
+    }
+
+
+
+    /* Sub-section header for secondary doc types */
+
+    .gov-sub-section {
+
+      margin-top: 3.5rem;
+
+      padding-top: 3rem;
+
+      border-top: 1px solid var(--border-dk);
+
+    }
+
+
+
+    .gov-sub-section__header {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 1rem;
+
+      margin-bottom: 1.5rem;
+
+    }
+
+
+
+    .gov-sub-section__icon {
+
+      font-size: 1.5rem;
+
+      line-height: var(--lh-tight);
+
+    }
+
+
+
+    .gov-sub-section__title {
+
+      font-family: var(--font-serif);
+
+      font-size: 1.25rem;
+
+      font-weight: 300;
+
+      line-height: var(--lh-snug);
+
+      color: var(--off-white);
+
+      letter-spacing: -0.01em;
+
+    }
+
+
+
+    .gov-sub-section__desc {
+
+      font-size: 0.875rem;
+
+      color: var(--muted-lt);
+
+      line-height: var(--lh-text);
+
+      margin-top: 0.25rem;
+
+    }
+
+
+
+    /* Horizontal compact doc row (for codice-etico etc.) */
+
+    .gov-doc-row {
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 1rem;
+
+    }
+
+
+
+    .gov-doc-item {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 1.5rem;
+
+      background: var(--dark-2);
+
+      border: 1px solid var(--border-dk);
+
+      border-radius: var(--r-md);
+
+      padding: 1.25rem 1.5rem;
+
+      transition: all var(--tr);
+
+    }
+
+
+
+    .gov-doc-item:hover {
+
+      border-color: rgba(117, 255, 158, 0.4);
+
+      transform: translateX(4px);
+
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+
+    }
+
+
+
+    .gov-doc-item__year {
+
+      font-family: var(--font-serif);
+
+      font-size: 1.5rem;
+
+      font-weight: 400;
+
+      color: var(--green-pale);
+
+      min-width: 3.5rem;
+
+      text-align: center;
+
+      line-height: var(--lh-tight);
+
+    }
+
+
+
+    .gov-doc-item__year--icon {
+
+      font-size: 1.75rem;
+
+    }
+
+
+
+    .gov-doc-item__info {
+
+      flex: 1;
+
+      min-width: 0;
+
+    }
+
+
+
+    .gov-doc-item__title {
+
+      font-size: 0.9375rem;
+
+      font-weight: 600;
+
+      line-height: var(--lh-snug);
+
+      color: var(--off-white);
+
+      margin-bottom: 0.2rem;
+
+    }
+
+
+
+    .gov-doc-item__desc {
+
+      font-size: 0.8125rem;
+
+      color: var(--muted-lt);
+
+      line-height: 1.4;
+
+    }
+
+
+
+    /* Badge + download button, stacked on the right */
+
+    .gov-doc-item__side {
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: flex-end;
+
+      gap: 0.75rem;
+
+      flex-shrink: 0;
+
+    }
+
+
+
+    .gov-doc-item__side--latest {
+
+      align-self: stretch;
+
+      justify-content: space-between;
+
+    }
+
+
+
+    .gov-doc-item__btn {
+
+      flex-shrink: 0;
+
+    }
+
+
+
+    .gov-doc-empty__icon {
+
+      display: inline-block;
+
+      vertical-align: -0.25rem;
+
+      margin-right: 0.5rem;
+
+    }
+
+
+
+    .gov-doc-empty {
+
+      padding: 2rem 1.5rem;
+
+      border: 1px dashed rgba(255, 255, 255, 0.1);
+
+      border-radius: var(--r-md);
+
+      text-align: center;
+
+      color: var(--muted-lt);
+
+      font-size: 0.875rem;
+
+    }
+
+
+
+    /* Cover thumbnail inside compact row */
+
+    .gov-doc-item__cover {
+
+      flex-shrink: 0;
+
+      width: 56px;
+
+      height: 72px;
+
+      border-radius: 6px;
+
+      overflow: hidden;
+
+      background: var(--dark-3);
+
+      border: 1px solid var(--border-dk);
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      position: relative;
+
+    }
+
+
+
+    .gov-doc-item__cover img {
+
+      width: 100%;
+
+      height: 100%;
+
+      object-fit: cover;
+
+    }
+
+
+
+    .gov-doc-item__cover-placeholder {
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 2px;
+
+      width: 100%;
+
+      height: 100%;
+
+      padding: 4px;
+
+    }
+
+
+
+    .gov-doc-item__cover-year {
+
+      font-family: var(--font-serif);
+
+      font-size: 0.95rem;
+
+      font-weight: 400;
+
+      color: var(--green-pale);
+
+      line-height: var(--lh-tight);
+
+    }
+
+
+
+    .gov-doc-item__cover-bar {
+
+      position: absolute;
+
+      bottom: 0;
+
+      left: 0;
+
+      right: 0;
+
+      height: 3px;
+
+      background: linear-gradient(90deg, var(--green), var(--green-pale));
+
+    }
+
+
+
+    .gov-latest-badge {
+
+      display: inline-block;
+
+      padding: 0.15rem 0.5rem;
+
+      border: 1px solid rgba(117, 255, 158, 0.5);
+
+      border-radius: 100px;
+
+      font-size: 0.6rem;
+
+      font-weight: 700;
+
+      letter-spacing: 0.08em;
+
+      text-transform: uppercase;
+
+      color: var(--green-pale);
+
+    }
+
+
+
+    @media (max-width: 640px) {
+
+      .gov-doc-item {
+
+        flex-wrap: wrap;
+
+        padding: 1rem;
+
+        gap: 1rem;
+
+      }
+
+
+
+      .gov-doc-item__side {
+
+        width: 100%;
+
+        align-items: stretch;
+
+      }
+
+
+
+      .gov-doc-item__side .gov-latest-badge {
+
+        align-self: flex-end;
+
+      }
+
+
+
+      .gov-doc-item__btn {
+
+        width: 100%;
+
+        justify-content: center;
+
+        text-align: center;
+
+      }
+
+    }
+
+
+
+    /* ---- Upload section (placeholder) ---- */
+
+    .upload-zone {
+
+      border: 2px dashed var(--border-dk);
+
+      border-radius: var(--r-lg);
+
+      padding: 4rem 2rem;
+
+      text-align: center;
+
+      transition: all var(--tr);
+
+    }
+
+
+
+    .upload-zone:hover {
+
+      border-color: var(--green);
+
+      background: rgba(117, 255, 158, 0.04);
+
+    }
+
+
+
+    /* ---- How it works ---- */
+
+    .step-item {
+
+      display: flex;
+
+      align-items: flex-start;
+
+      gap: 1.5rem;
+
+      padding: 2rem 0;
+
+      border-bottom: 1px solid var(--border-dk);
+
+    }
+
+
+
+    .step-item:last-child {
+
+      border-bottom: none;
+
+    }
+
+
+
+    .step-n {
+
+      font-family: var(--font-serif);
+
+      font-size: 2rem;
+
+      font-weight: 400;
+
+      color: var(--green-pale);
+
+      min-width: 2.5rem;
+
+      line-height: var(--lh-tight);
+
+    }
+
+
+
+    .step-content {}
+
+
+
+    .step-title {
+
+      font-family: var(--font-serif);
+
+      font-size: 1.2rem;
+
+      font-weight: 300;
+
+      line-height: var(--lh-snug);
+
+      color: var(--off-white);
+
+      margin-bottom: 0.4rem;
+
+      letter-spacing: -0.01em;
+
+    }
+
+
+
+    .step-desc {
+
+      font-size: 0.9375rem;
+
+      color: var(--muted-lt);
+
+      line-height: var(--lh-text);
+
+    }
+
+
+
+    /* ---- Team card photo ---- */
+
+    .team-card__photo {
+
+      aspect-ratio: 4 / 5;
+
+      overflow: hidden;
+
+      border-radius: var(--r-lg) var(--r-lg) 0 0;
+
+      background: var(--border-lt);
+
+    }
+
+
+
+    .team-img,
+
+    .team-card__photo img {
+
+      width: 100%;
+
+      height: 100%;
+
+      object-fit: cover;
+
+      object-position: top center;
+
+      display: block;
+
+      filter: grayscale(100%) contrast(1.05) brightness(1.02);
+
+      transition: filter 0.4s ease, transform 0.4s ease;
+
+    }
+
+
+
+    .team-card:hover .team-img,
+
+    .team-card:hover .team-card__photo img {
+
+      filter: none;
+
+      transform: scale(1.05);
+
+    }
+
+
+
+    .team-card {
+
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+
+    }
+
+
+
+    .team-card:hover {
+
+      transform: translateY(-8px);
+
+    }
+
+
+
+    .team-card__photo-placeholder {
+
+      width: 100%;
+
+      height: 100%;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      font-family: var(--font-serif);
+
+      font-size: 2rem;
+
+      font-weight: 400;
+
+      color: var(--muted-dk);
+
+      background: var(--border-lt);
+
+    }
+
+  </style>
+
+
+
+  <style>
+
+    /* Compact team cards for 5-col layout */
+
+    .team-card__body {
+
+      padding: 1rem 0.85rem;
+
+    }
+
+
+
+    .team-card__name {
+
+      font-size: 0.9rem;
+
+      margin-bottom: 0.15rem;
+
+    }
+
+
+
+    .team-card__role {
+
+      font-size: 0.75rem;
+
+      margin-bottom: 0;
+
+    }
+
+
+
+    @media (max-width:1024px) {
+
+      .team-grid-5 {
+
+        grid-template-columns: repeat(3, 1fr) !important;
+
+      }
+
+    }
+
+
+
+    @media (max-width:640px) {
+
+      .team-grid-5 {
+
+        grid-template-columns: 1fr !important;
+
+        gap: 1.5rem !important;
+
+        max-width: 320px;
+
+        margin: 0 auto;
+
+      }
+
+    }
+
+
+
+    /* LinkedIn Icon */
+
+    .team-card__linkedin {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      width: 24px;
+
+      height: 24px;
+
+      border-radius: 4px;
+
+      background: rgba(255, 255, 255, 0.05);
+
+      color: var(--muted-lt);
+
+      margin-top: 1rem;
+
+      transition: all var(--tr);
+
+    }
+
+
+
+    .team-card__linkedin:hover {
+
+      background: var(--green);
+
+      color: var(--white);
+
+      transform: translateY(-2px);
+
+    }
+
+
+
+    .team-card__linkedin svg {
+
+      width: 14px;
+
+      height: 14px;
+
+      fill: currentColor;
+
+    }
+
+
+
+    @media (max-width:768px) {
+
+      .responsive-split {
+
+        grid-template-columns: 1fr !important;
+
+        gap: 3rem !important;
+
+      }
+
+    }
+
+
+
+    /* ---- Premium Why Choose Us Cards ---- */
+
+    .premium-why-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(2, 1fr);
+
+      gap: 2.5rem;
+
+      margin-top: 3.5rem;
+
+      margin-bottom: 4rem;
+
+    }
+
+
+
+    .premium-why-card {
+
+      background: var(--dark-2);
+
+      border: 1px solid var(--border-dk);
+
+      border-radius: var(--r-lg);
+
+      padding: 3rem;
+
+      display: flex;
+
+      flex-direction: column;
+
+      transition: all var(--tr);
+
+      position: relative;
+
+      overflow: hidden;
+
+    }
+
+
+
+    /* Elegant indicator bar at the top of each card */
+
+    .premium-why-card::before {
+
+      content: '';
+
+      position: absolute;
+
+      top: 0;
+
+      left: 0;
+
+      width: 100%;
+
+      height: 3px;
+
+      background: linear-gradient(90deg, var(--green), var(--green-pale));
+
+      opacity: 0;
+
+      transition: opacity var(--tr);
+
+    }
+
+
+
+    .premium-why-card:hover {
+
+      transform: translateY(-6px);
+
+      border-color: rgba(117, 255, 158, 0.3);
+
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+
+    }
+
+
+
+    .premium-why-card:hover::before {
+
+      opacity: 1;
+
+    }
+
+
+
+    .premium-why-card__meta {
+
+      font-size: 0.725rem;
+
+      font-weight: 700;
+
+      letter-spacing: 0.12em;
+
+      text-transform: uppercase;
+
+      color: var(--green-pale);
+
+      margin-bottom: 1.5rem;
+
+    }
+
+
+
+    .premium-why-card__title {
+
+      font-family: var(--font-serif);
+
+      font-size: 1.85rem;
+
+      font-weight: 300;
+
+      color: var(--off-white);
+
+      margin-bottom: 1rem;
+
+      line-height: var(--lh-snug);
+
+    }
+
+
+
+    .premium-why-card__desc {
+
+      font-size: 0.95rem;
+
+      color: var(--muted-lt);
+
+      line-height: var(--lh-text);
+
+      margin-bottom: 2rem;
+
+    }
+
+
+
+    .premium-why-card__list {
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 1.25rem;
+
+      margin-top: auto;
+
+    }
+
+
+
+    .premium-why-item {
+
+      display: flex;
+
+      align-items: flex-start;
+
+      gap: 1rem;
+
+      padding-bottom: 1.25rem;
+
+      border-bottom: 1px solid var(--border-dk);
+
+    }
+
+
+
+    .premium-why-item:last-child {
+
+      padding-bottom: 0;
+
+      border-bottom: none;
+
+    }
+
+
+
+    .premium-why-item__icon {
+
+      flex-shrink: 0;
+
+      width: 24px;
+
+      height: 24px;
+
+      color: var(--green-pale);
+
+      margin-top: 0.15rem;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      transition: transform var(--tr);
+
+    }
+
+
+
+    .premium-why-card:hover .premium-why-item__icon {
+
+      transform: scale(1.1);
+
+    }
+
+
+
+    .premium-why-item__content {
+
+      flex: 1;
+
+    }
+
+
+
+    .premium-why-item__title {
+
+      font-size: 0.975rem;
+
+      font-weight: 600;
+
+      color: var(--off-white);
+
+      margin-bottom: 0.25rem;
+
+    }
+
+
+
+    .premium-why-item__text {
+
+      font-size: 0.875rem;
+
+      color: var(--muted-lt);
+
+      line-height: var(--lh-text);
+
+    }
+
+
+
+    @media (max-width: 900px) {
+
+      .premium-why-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 2rem;
+
+      }
+
+
+
+      .premium-why-card {
+
+        padding: 2.25rem;
+
+      }
+
+    }
+
+
+
+
+
+
+    /* ---- Responsive helpers for chi-siamo inline grids ---- */
+
+    .approach-grid {
+
+      gap: 5rem;
+
+    }
+
+    .certs-outer-grid {
+
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 5rem;
+
+      align-items: start;
+
+    }
+
+    .certs-inner-grid {
+
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 3rem;
+
+      align-items: start;
+
+    }
+
+    .certs-logos-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap: 2rem;
+
+      align-items: center;
+
+      justify-items: center;
+
+    }
+
+    .bcorp-grid {
+
+      display: grid;
+
+      grid-template-columns: 1fr 1fr 1fr;
+
+      gap: 4rem;
+
+      align-items: center;
+
+    }
+
+
+
+    @media (max-width: 768px) {
+
+      .certs-outer-grid,
+
+      .certs-inner-grid,
+
+      .bcorp-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 2.5rem;
+
+      }
+
+      .certs-logos-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 1.5rem;
+
+      }
+
+      .approach-grid {
+
+        gap: 3rem !important;
+
+      }
+
+    }
+
+    @media (max-width: 480px) {
+
+      .certs-logos-grid {
+
+        grid-template-columns: repeat(3, 1fr);
+
+        gap: 1rem;
+
+      }
+
+      .certs-logos-grid img {
+
+        height: 48px !important;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+
+<body class="prova v2 bk">
+
+
+
+  <!-- NAV -->
+
+  <nav class="nav" id="nav" role="navigation" aria-label="Navigazione principale">
+
+    <div class="nav__inner">
+
+      <a href="index-prova.html" class="nav__logo" aria-label="EETRA — Home">
+
+        <img src="images/logos/eetra/bcorp-logo-bianco.svg" alt="EETRA logo">
+
+      </a>
+
+      <ul class="nav__links" role="list">
+
+        <li><a href="chi-siamo-prova.html" class="nav__link active">Chi siamo</a></li>
+
+        <li><a href="servizi-split-prova.html" class="nav__link">Servizi</a></li>
+
+        <li><a href="news-prova.html" class="nav__link">News</a></li>
+
+        <li><a href="contatti-prova.html" class="nav__link">Contatti</a></li>
+
+      </ul>
+
+      <a href="contatti-prova.html" class="btn btn-primary nav__cta">Contattaci</a>
+
+      <button class="nav__hamburger" id="hamburger" aria-label="Apri menu">
+
+        <span></span><span></span><span></span>
+
+      </button>
+
+    </div>
+
+  </nav>
+
+  <div class="nav__mobile" id="mobileMenu">
+
+    <a href="chi-siamo-prova.html" class="nav__mobile-link">Chi siamo</a>
+
+    <a href="servizi-split-prova.html" class="nav__mobile-link">Servizi</a>
+
+    <a href="news-prova.html" class="nav__mobile-link">News</a>
+
+    <a href="contatti-prova.html" class="nav__mobile-link">Contatti</a>
+
+    <div class="nav__mobile-cta"><a href="contatti-prova.html" class="btn btn-primary">Contattaci</a></div>
+
+  </div>
+
+
+
+  <!-- ============================================================
+
+     WHO WE ARE — HERO INTRO
+
+     ============================================================ -->
+
+  <section class="page-hero bk-head" id="who-we-are" aria-label="Chi siamo - identità">
+
+    <div class="container">
+
+
+
+      <div class="sec-label sec-label--lt fade-up">
+
+        <span>Chi Siamo</span>
+
+      </div>
+
+
+
+      <h1 class="page-hero__title fade-up">
+
+        Siamo una Società Benefit certificata B&nbsp;Corp, nata per definire nuovi modelli sostenibili e rigenerativi
+
+      </h1>
+
+
+
+      <div style="border-top:1px solid var(--border-dk); padding-top:2.5rem; margin-top:3rem" class="fade-up delay-1">
+
+        <p class="page-hero__sub" style="margin-bottom:0">
+
+          Crediamo nella transizione da un'<strong style="color:var(--green-pale); font-weight:700">economia
+
+            estrattiva</strong> a un'<strong style="color:var(--green-pale); font-weight:700">economia
+
+            rigenerativa</strong>.
+
+          Un futuro in cui ogni impresa contribuisce alla generazione di <strong
+
+            style="color:var(--green-pale); font-weight:700">valore condiviso e duraturo</strong>.
+
+        </p>
+
+      </div>
+
+
+
+    </div>
+
+  </section>
+
+  <figure class="bk-head-media"><img src="images/sections/prova/team/backstage.jpg" alt="Il team EETRA durante lo shooting in studio"></figure>
+
+
+
+  <!-- ============================================================
+
+     WHO WE ARE — APPROCCIO
+
+     ============================================================ -->
+
+  <section class="section th-cream" aria-label="Il nostro approccio">
+
+    <div class="container">
+
+
+
+      <div class="sec-label fade-up">
+
+        <span>Approccio</span>
+
+      </div>
+
+
+
+      <!-- 2-col layout: big text left, list right -->
+
+      <div class="grid-2 approach-grid fade-up" style="align-items:start; margin-top:2rem">
+
+
+
+        <!-- LEFT — headline + sub -->
+
+        <div>
+
+          <h2 class="t-h2" style="color:var(--dark); margin-bottom:2rem">
+
+            Guidiamo la trasformazione
+
+            sostenibile di aziende e territori,
+
+            integrando la <em style="color:var(--green); font-style:italic">rigenerazione</em> nei
+
+            processi, nei prodotti e nelle
+
+            relazioni
+
+          </h2>
+
+
+
+          <div style="border-top:1px solid var(--border-lt); padding-top:2rem">
+
+            <h3 class="t-h3" style="color:var(--dark); line-height: var(--lh-snug)">
+
+              Il nostro approccio integra
+
+              strategia, <em style="color:var(--green); font-style:italic">innovazione
+
+                e consulenza</em> operativa
+
+              in ambito ESG.
+
+            </h3>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- RIGHT — list -->
+
+        <div style="padding-top:0.5rem">
+
+          <p
+
+            style="font-size:0.8125rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--dark); opacity:0.5; margin-bottom:2rem">
+
+            Guidiamo aziende, enti, persone e territori:
+
+          </p>
+
+          <ul style="list-style:none; padding:0; margin:0">
+
+            <li
+
+              style="padding:1.5rem 0; border-bottom:1px solid var(--border-lt); color:var(--muted-dk); line-height: var(--lh-text); font-size:1.0625rem">
+
+              Nel progettare percorsi di <strong style="color:var(--green); font-weight:700">cambiamento
+
+                sistemico</strong>, attraverso <strong style="color:var(--green); font-weight:700">consulenza,
+
+                formazione</strong> e strumenti operativi;
+
+            </li>
+
+            <li style="padding:1.5rem 0; color:var(--muted-dk); line-height: var(--lh-text); font-size:1.0625rem">
+
+              Nel <strong style="color:var(--green); font-weight:700">misurare, migliorare e comunicare</strong> il
+
+              proprio <strong style="color:var(--green); font-weight:700">impatto positivo</strong>.
+
+            </li>
+
+          </ul>
+
+        </div>
+
+
+
+      </div>
+
+      
+</div>
+
+  </section>
+
+  <!-- TEAM (prova): institutional, right after the approach -->
+  <section class="section th-cream" aria-label="Il nostro team">
+
+    <div class="container">
+
+      <div class="sec-label"><span>Il nostro team</span></div>
+
+      <h2 class="t-h2 mb-2 fade-up" style="color:var(--dark)">
+
+        Professionisti certificati<br>con oltre 10 anni di esperienza ESG
+
+      </h2>
+
+      <p class="fade-up delay-1"
+
+        style="color:var(--muted-dk); font-size:1.0625rem; max-width:620px; margin-bottom:3.5rem; line-height: var(--lh-text)">
+
+        Il team EETRA combina competenze ESG, architettura, ingegneria, diritto e comunicazione. Ogni membro è
+
+        certificato nei principali protocolli internazionali.
+
+      </p>
+
+
+
+      
+
+      <div class="fade-up team-grid-5" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:1.5rem;">
+        <div class="team-card">
+          <div class="team-card__photo">
+            <img class="team-img" src="images/team/carlo-rossini.webp" alt="Carlo Rossini" loading="lazy">
+          </div>
+          <div class="team-card__body">
+            <p class="team-card__name">Carlo Rossini</p>
+            <p class="team-card__role">CEO &amp; Partner</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-card__photo">
+            <img class="team-img" src="images/team/martina-castoldi-2026.jpg" alt="Martina Castoldi" loading="lazy">
+          </div>
+          <div class="team-card__body">
+            <p class="team-card__name">Martina Castoldi</p>
+            <p class="team-card__role">Partner</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-card__photo">
+            <img class="team-img" src="images/team/michela-fancello.webp" alt="Michela Fancello" loading="lazy">
+          </div>
+          <div class="team-card__body">
+            <p class="team-card__name">Michela Fancello</p>
+            <p class="team-card__role">Partner</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-card__photo">
+            <img class="team-img" src="images/team/guido-rossini.webp" alt="Guido Rossini" loading="lazy">
+          </div>
+          <div class="team-card__body">
+            <p class="team-card__name">Guido Rossini</p>
+            <p class="team-card__role">CFO, Finance Lead</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-card__photo">
+            <img class="team-img" src="images/team/andrea-botti.webp" alt="Andrea Botti" loading="lazy">
+          </div>
+          <div class="team-card__body">
+            <p class="team-card__name">Andrea Botti</p>
+            <p class="team-card__role">CTO, Technical Lead</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-card__photo">
+            <img class="team-img" src="images/team/letizia-garbolino.webp" alt="Letizia Garbolino" loading="lazy">
+          </div>
+          <div class="team-card__body">
+            <p class="team-card__name">Letizia Garbolino</p>
+            <p class="team-card__role">Sustainability Expert</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-card__photo">
+            <img class="team-img" src="images/team/chiara-cortellazzi.webp" alt="Chiara Cortellazzi" loading="lazy">
+          </div>
+          <div class="team-card__body">
+            <p class="team-card__name">Chiara Cortellazzi</p>
+            <p class="team-card__role">Sustainability Expert</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-card__photo">
+            <img class="team-img" src="images/team/chiara-la-fortezza.webp" alt="Chiara La Fortezza" loading="lazy">
+          </div>
+          <div class="team-card__body">
+            <p class="team-card__name">Chiara La Fortezza</p>
+            <p class="team-card__role">Sustainability Player</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-card__photo">
+            <img class="team-img" src="images/team/giulia-rossetti.webp" alt="Giulia Rossetti" loading="lazy">
+          </div>
+          <div class="team-card__body">
+            <p class="team-card__name">Giulia Rossetti</p>
+            <p class="team-card__role">Sustainability Player</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-card__photo">
+            <img class="team-img" src="images/team/gianluca-buccheri.webp" alt="Gianluca Buccheri" loading="lazy">
+          </div>
+          <div class="team-card__body">
+            <p class="team-card__name">Gianluca Buccheri</p>
+            <p class="team-card__role">Sustainability Player</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-card__photo">
+            <img class="team-img" src="images/team/merkur-dibra.webp" alt="Merkur Dibra" loading="lazy">
+          </div>
+          <div class="team-card__body">
+            <p class="team-card__name">Merkur Dibra</p>
+            <p class="team-card__role">Sustainability Specialist</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-card__photo">
+            <img class="team-img" src="images/team/farzaneh-mirazi.webp" alt="Farzaneh Mirazi" loading="lazy">
+          </div>
+          <div class="team-card__body">
+            <p class="team-card__name">Farzaneh Mirazi</p>
+            <p class="team-card__role">Sustainability Specialist</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-card__photo">
+            <img class="team-img" src="images/team/souzan-goloburda.webp" alt="Souzan Goloburda" loading="lazy">
+          </div>
+          <div class="team-card__body">
+            <p class="team-card__name">Souzan Goloburda</p>
+            <p class="team-card__role">Sustainability Junior</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+
+
+  <!-- ============================================================
+
+     MISSION & VISION
+
+     ============================================================ -->
+
+  <section class="section mission-bg-section" aria-label="Missione e visione">
+
+    <div class="container">
+
+      <div class="mission-content fade-up">
+
+        <div class="sec-label sec-label--lt"><span>La nostra missione</span></div>
+
+        <h2 class="t-h2 mb-4">
+
+          Rigenerare il sistema economico attraverso la <em
+
+            style="color:var(--green-pale); font-style:italic">sostenibilità</em>
+
+        </h2>
+
+        <p style="font-size:1.0625rem; color:var(--muted-lt); line-height: var(--lh-text); margin-bottom:1.5rem">
+
+          EETRA nasce con una missione chiara: <strong style="color:var(--green-pale); font-weight:700">trasformare la
+
+            sostenibilità da obbligo normativo a valore competitivo</strong>.
+
+          Siamo convinti che le migliori aziende del futuro saranno quelle che integrano le dimensioni
+
+          <strong style="color:var(--green-pale); font-weight:700">ambientale, sociale e di governance</strong> nel
+
+          cuore del loro modello di business.
+
+        </p>
+
+        <p style="font-size:1.0625rem; color:var(--muted-lt); line-height: var(--lh-text); margin-bottom:1.5rem">
+
+          Il nostro approccio è <strong style="color:var(--green-pale); font-weight:700">rigoroso, misurabile e
+
+            pragmatico</strong>: ogni percorso ESG inizia con un'analisi accurata
+
+          della realtà aziendale e si traduce in <strong style="color:var(--green-pale); font-weight:700">azioni
+
+            concrete, certificate e verificabili</strong>.
+
+        </p>
+
+        <p style="font-size:1.0625rem; color:var(--muted-lt); line-height: var(--lh-text); margin-bottom:0">
+
+          Essere una <strong style="color:var(--green-pale); font-weight:700">Società Benefit certificata
+
+            B&nbsp;Corp</strong> non è solo una certificazione: è la prova che pratichiamo
+
+          quello che consigliamo ai nostri clienti.
+
+        </p>
+
+        <div class="btn-row" style="margin-top:2.5rem;">
+
+          <a href="servizi-split-prova.html" class="btn btn-primary">I nostri servizi <span class="arrow">→</span></a>
+
+          <a href="contatti-prova.html" class="btn btn-outline">Contattaci</a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ============================================================
+
+     WHY CHOOSE US
+
+     ============================================================ -->
+
+  <section class="section v2-light" id="why-choose-us" aria-label="Perché scegliere EETRA">
+
+    <div class="container">
+
+
+
+      <div class="sec-label sec-label--lt fade-up"><span>Perché sceglierci</span></div>
+
+
+
+      <!-- Header row / intro -->
+
+      <div class="fade-up" style="max-width: 820px; margin-bottom: 3.5rem;">
+
+        <h2 class="t-h2" style="color:var(--off-white); margin-bottom:1.5rem; line-height: var(--lh-snug)">
+
+          <em style="color:var(--green-pale); font-style:italic">Rigenerare</em> significa rendere le imprese più capaci
+
+          di <em style="color:var(--green-pale); font-style:italic">competere nel lungo periodo.</em>
+
+        </h2>
+
+        <p style="font-size: 1.125rem; color: var(--muted-lt); line-height: var(--lh-text); max-width: 680px;">
+
+          Accompagniamo le aziende nella transizione verso modelli di business sostenibili, combinando rigore
+
+          metodologico, competenze multidisciplinari e soluzioni digitali.
+
+        </p>
+
+      </div>
+
+
+
+      <!-- Premium Cards Grid -->
+
+      <div class="premium-why-grid">
+
+
+
+        <!-- Card 1: Valore ESG -->
+
+        <div class="premium-why-card fade-up delay-1">
+
+          <div class="premium-why-card__meta">Valore ESG per le Imprese</div>
+
+          <h3 class="premium-why-card__title">Perché integrare i criteri ESG?</h3>
+
+          <p class="premium-why-card__desc">
+
+            Misurare e governare gli aspetti ambientali, sociali e di governance non è solo conformità, ma un fattore
+
+            abilitante per la crescita duratura.
+
+          </p>
+
+
+
+          <div class="premium-why-card__list">
+
+            <!-- Item 1: Mitigazione dei rischi -->
+
+            <div class="premium-why-item">
+
+              <div class="premium-why-item__icon">
+
+                <img src="images/icone-eetra/prova/rischi-lt.svg" alt="" width="22" height="22">
+
+              </div>
+
+              <div class="premium-why-item__content">
+
+                <h4 class="premium-why-item__title">Mitigazione dei Rischi</h4>
+
+                <p class="premium-why-item__text">Riduzione controllata dei rischi reputazionali, operativi e finanziari
+
+                  legati a fattori climatici e regolatori.</p>
+
+              </div>
+
+            </div>
+
+
+
+            <!-- Item 2: Adattabilità Strategica -->
+
+            <div class="premium-why-item">
+
+              <div class="premium-why-item__icon">
+
+                <img src="images/icone-eetra/prova/adattabilita-lt.svg" alt="" width="22" height="22">
+
+              </div>
+
+              <div class="premium-why-item__content">
+
+                <h4 class="premium-why-item__title">Adattabilità Strategica</h4>
+
+                <p class="premium-why-item__text">Maggiore agilità e prontezza nel rispondere alle evoluzioni normative
+
+                  nazionali ed europee (CSRD).</p>
+
+              </div>
+
+            </div>
+
+
+
+            <!-- Item 3: Fiducia e Continuità -->
+
+            <div class="premium-why-item">
+
+              <div class="premium-why-item__icon">
+
+                <img src="images/icone-eetra/prova/stakeholder-lt.svg" alt="" width="22" height="22">
+
+              </div>
+
+              <div class="premium-why-item__content">
+
+                <h4 class="premium-why-item__title">Fiducia degli Stakeholder</h4>
+
+                <p class="premium-why-item__text">Consolidamento delle relazioni di filiera e rafforzamento della
+
+                  fiducia con investitori, dipendenti e comunità.</p>
+
+              </div>
+
+            </div>
+
+
+
+            <!-- Item 4: Vantaggio Competitivo -->
+
+            <div class="premium-why-item">
+
+              <div class="premium-why-item__icon">
+
+                <img src="images/icone-eetra/prova/posizionamento-lt.svg" alt="" width="22" height="22">
+
+              </div>
+
+              <div class="premium-why-item__content">
+
+                <h4 class="premium-why-item__title">Posizionamento Distintivo</h4>
+
+                <p class="premium-why-item__text">Differenziazione competitiva sul mercato grazie a credenziali ESG
+
+                  verificate e ad un impatto positivo misurato.</p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- Card 2: Metodo EETRA -->
+
+        <div class="premium-why-card fade-up delay-2">
+
+          <div class="premium-why-card__meta">Il Metodo EETRA</div>
+
+          <h3 class="premium-why-card__title">Come facciamo la differenza?</h3>
+
+          <p class="premium-why-card__desc">
+
+            Traduciamo la visione rigenerativa in vantaggi economici e operativi, affiancando l'impresa con un approccio
+
+            pragmatico e scientifico.
+
+          </p>
+
+
+
+          <div class="premium-why-card__list">
+
+            <!-- Item 1: Roadmap Coerenti -->
+
+            <div class="premium-why-item">
+
+              <div class="premium-why-item__icon">
+
+                <img src="images/icone-eetra/prova/roadmap-lt.svg" alt="" width="22" height="22">
+
+              </div>
+
+              <div class="premium-why-item__content">
+
+                <h4 class="premium-why-item__title">Roadmap Coerenti e Scalabili</h4>
+
+                <p class="premium-why-item__text">Definizione di piani d'action realistici e misurabili, che crescono
+
+                  insieme alla maturità aziendale.</p>
+
+              </div>
+
+            </div>
+
+
+
+            <!-- Item 2: Cultura e Trasparenza -->
+
+            <div class="premium-why-item">
+
+              <div class="premium-why-item__icon">
+
+                <img src="images/icone-eetra/prova/cultura-lt.svg" alt="" width="22" height="22">
+
+              </div>
+
+              <div class="premium-why-item__content">
+
+                <h4 class="premium-why-item__title">Cultura Organizzativa e Trasparenza</h4>
+
+                <p class="premium-why-item__text">Integrazione dei valori di sostenibilità nel DNA aziendale e
+
+                  valorizzazione della comunicazione onesta.</p>
+
+              </div>
+
+            </div>
+
+
+
+            <!-- Item 3: Connessione di Performance -->
+
+            <div class="premium-why-item">
+
+              <div class="premium-why-item__icon">
+
+                <img src="images/icone-eetra/prova/performance-lt.svg" alt="" width="22" height="22">
+
+              </div>
+
+              <div class="premium-why-item__content">
+
+                <h4 class="premium-why-item__title">Integrazione della Performance</h4>
+
+                <p class="premium-why-item__text">Unione strategica tra adempimento dei criteri ESG, riduzione reale del
+
+                  rischio e performance economica.</p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+      </div>
+
+
+
+      <!-- CTA row -->
+
+      <div class="fade-up delay-3 btn-row">
+
+        <a href="contatti-prova.html" class="btn btn-primary">Richiedi consulenza <span class="arrow">→</span></a>
+
+        <a href="servizi-split-prova.html" class="btn btn-outline">Scopri i servizi</a>
+
+      </div>
+
+
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ============================================================
+
+     CERTIFICAZIONI E ACCREDITAMENTI
+
+     ============================================================ -->
+
+  <section class="section th-cream" id="certificazioni" aria-label="Certificazioni e accreditamenti del team">
+
+    <div class="container">
+
+
+
+      <div class="sec-label fade-up"><span>Certificazioni</span></div>
+
+
+
+      <h2 class="t-h2 fade-up" style="color:var(--dark); max-width:480px; margin-bottom:4rem">
+
+        Certificazioni e<br>Accreditamenti
+
+      </h2>
+
+
+
+      <div class="certs-outer-grid fade-up">
+
+
+
+        <!-- LEFT — two text columns of certs -->
+
+        <div class="certs-inner-grid">
+
+
+
+          <!-- Col A -->
+
+          <div>
+
+            <div style="width:2rem; height:2px; background:var(--green-hover); margin-bottom:1.5rem"></div>
+
+            <ul style="list-style:none; padding:0; margin:0">
+
+              <li
+
+                style="padding:0.6rem 0; border-bottom:1px solid var(--border-lt); font-size:0.9rem; color:var(--dark); line-height: var(--lh-text)">
+
+                <strong style="display:block; font-weight:600; color:var(--dark)">LEED AP BD+C</strong>
+
+                <span style="color:var(--muted-dk); font-size:0.825rem">Building Design and Construction</span>
+
+              </li>
+
+              <li
+
+                style="padding:0.6rem 0; border-bottom:1px solid var(--border-lt); font-size:0.9rem; color:var(--dark); line-height: var(--lh-text)">
+
+                <strong style="display:block; font-weight:600; color:var(--dark)">LEED AP ID+C</strong>
+
+                <span style="color:var(--muted-dk); font-size:0.825rem">Interior Design and Construction</span>
+
+              </li>
+
+              <li
+
+                style="padding:0.6rem 0; border-bottom:1px solid var(--border-lt); font-size:0.9rem; color:var(--dark); line-height: var(--lh-text)">
+
+                <strong style="display:block; font-weight:600; color:var(--dark)">LEED Commissioning Authority</strong>
+
+              </li>
+
+              <li
+
+                style="padding:0.6rem 0; border-bottom:1px solid var(--border-lt); font-size:0.9rem; color:var(--dark); line-height: var(--lh-text)">
+
+                <strong style="display:block; font-weight:600; color:var(--dark)">WELL AP</strong>
+
+              </li>
+
+              <li
+
+                style="padding:0.6rem 0; border-bottom:1px solid var(--border-lt); font-size:0.9rem; color:var(--dark); line-height: var(--lh-text)">
+
+                <strong style="display:block; font-weight:600; color:var(--dark)">ENVISION SP</strong>
+
+              </li>
+
+              <li
+
+                style="padding:0.6rem 0; border-bottom:1px solid var(--border-lt); font-size:0.9rem; color:var(--dark); line-height: var(--lh-text)">
+
+                <strong style="display:block; font-weight:600; color:var(--dark)">BREEAM AP</strong>
+
+              </li>
+
+              <li style="padding:0.6rem 0; font-size:0.9rem; color:var(--dark); line-height: var(--lh-text)">
+
+                <strong style="display:block; font-weight:600; color:var(--dark)">BREEAM Assessor
+
+                  (International)</strong>
+
+                <span style="color:var(--muted-dk); padding-left:1rem; display:block">In Use</span>
+
+                <span style="color:var(--muted-dk); padding-left:1rem; display:block">Refurbishment and Fit-Out</span>
+
+                <span style="color:var(--muted-dk); padding-left:1rem; display:block">New Construction</span>
+
+              </li>
+
+            </ul>
+
+          </div>
+
+
+
+          <!-- Col B -->
+
+          <div>
+
+            <div style="width:2rem; height:2px; background:var(--green-hover); margin-bottom:1.5rem"></div>
+
+            <ul style="list-style:none; padding:0; margin:0">
+
+              <li
+
+                style="padding:0.6rem 0; border-bottom:1px solid var(--border-lt); font-size:0.9rem; color:var(--dark); line-height: var(--lh-text)">
+
+                <strong style="display:block; font-weight:600; color:var(--dark)">Esperto CAM</strong>
+
+                <span style="color:var(--muted-dk); font-size:0.825rem">ISO IEC 17024</span>
+
+              </li>
+
+              <li
+
+                style="padding:0.6rem 0; border-bottom:1px solid var(--border-lt); font-size:0.9rem; color:var(--dark); line-height: var(--lh-text)">
+
+                <strong style="display:block; font-weight:600; color:var(--dark)">Esperto in Gestione Dell'Energia
+
+                  EGE</strong>
+
+                <span style="color:var(--muted-dk); font-size:0.825rem">secondo UNI 11339</span>
+
+              </li>
+
+              <li
+
+                style="padding:0.6rem 0; border-bottom:1px solid var(--border-lt); font-size:0.9rem; color:var(--dark); line-height: var(--lh-text)">
+
+                <strong style="display:block; font-weight:600; color:var(--dark)">Sustainability Manager</strong>
+
+                <span style="color:var(--muted-dk); font-size:0.825rem">PDR 109</span>
+
+              </li>
+
+              <li
+
+                style="padding:0.6rem 0; border-bottom:1px solid var(--border-lt); font-size:0.9rem; color:var(--dark); line-height: var(--lh-text)">
+
+                <strong style="display:block; font-weight:600; color:var(--dark)">Auditor Parità di Genere</strong>
+
+                <span style="color:var(--muted-dk); font-size:0.825rem">PDR 125</span>
+
+              </li>
+
+              <li
+
+                style="padding:0.6rem 0; border-bottom:1px solid var(--border-lt); font-size:0.9rem; color:var(--dark); line-height: var(--lh-text)">
+
+                <strong style="display:block; font-weight:600; color:var(--dark)">GRI Expert</strong>
+
+              </li>
+
+              <li
+
+                style="padding:0.6rem 0; border-bottom:1px solid var(--border-lt); font-size:0.9rem; color:var(--dark); line-height: var(--lh-text)">
+
+                <strong style="display:block; font-weight:600; color:var(--dark)">Auditor SA 8000</strong>
+
+                <span style="color:var(--muted-dk); font-size:0.825rem">Responsabilità sociale d'impresa</span>
+
+              </li>
+
+              <li
+
+                style="padding:0.6rem 0; border-bottom:1px solid var(--border-lt); font-size:0.9rem; color:var(--dark); line-height: var(--lh-text)">
+
+                <strong style="display:block; font-weight:600; color:var(--dark)">GSTC</strong>
+
+                <span style="color:var(--muted-dk); font-size:0.825rem">Global Sustainable Tourism Council</span>
+
+              </li>
+
+              <li style="padding:0.6rem 0; font-size:0.9rem; color:var(--dark); line-height: var(--lh-text)">
+
+                <strong style="display:block; font-weight:600; color:var(--dark)">B Leaders</strong>
+
+                <span style="color:var(--muted-dk); font-size:0.825rem">B Corp Certified</span>
+
+              </li>
+
+            </ul>
+
+          </div>
+
+
+
+        </div>
+
+
+
+        <!-- RIGHT — logo badges grid -->
+
+        <div class="fade-up delay-1">
+
+          <div class="certs-logos-grid">
+
+
+
+            <img src="images/logos/certifications/leed-bdc-rgb.png"
+
+              alt="LEED AP BD+C" style="height:68px; width:auto; object-fit:contain">
+
+
+
+            <img src="images/logos/certifications/leed-idc-rgb.png"
+
+              alt="LEED AP ID+C" style="height:68px; width:auto; object-fit:contain">
+
+
+
+            <img src="images/logos/certifications/credential-cert-om.png"
+
+              alt="LEED AP O+M" style="height:68px; width:auto; object-fit:contain">
+
+            <img
+
+              src="images/logos/certifications/certificazione-envision-senza-sfondo.png"
+
+              alt="Envision SP" style="height:68px; width:auto; object-fit:contain">
+
+
+
+            <img src="images/logos/certifications/well-ap.png" alt="WELL AP"
+
+              style="height:68px; width:auto; object-fit:contain">
+
+
+
+            <img src="images/logos/certifications/bream-ap.png" alt="BREEAM AP"
+
+              style="height:68px; width:auto; object-fit:contain">
+
+
+
+            <img src="images/logos/certifications/wiredscoreap.png"
+
+              alt="WiredScore AP" style="height:68px; width:auto; object-fit:contain">
+
+
+
+            <img src="images/logos/certifications/b-leaders.png" alt="B Leaders"
+
+              style="height:68px; width:auto; object-fit:contain">
+
+
+
+            <img src="images/logos/certifications/fitwel-ambassadors.png"
+
+              alt="Fitwel Ambassador" style="height:68px; width:auto; object-fit:contain">
+
+
+
+
+
+
+
+          </div>
+
+        </div>
+
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ============================================================
+
+     B CORP MOVEMENT
+
+     ============================================================ -->
+
+  <section class="section th-dark bk-bcorp" id="bcorp-movement" aria-label="Movimento B Corp">
+    <div class="container">
+      <div class="sec-label sec-label--lt fade-up"><span>Movimento B Corp</span></div>
+
+      <div class="bk-bcorp__intro fade-up">
+        <h2 class="t-h2">Aderiamo al movimento B&nbsp;Corp</h2>
+        <p>È un <strong>movimento globale</strong> di persone che utilizzano il <strong>business come forza positiva</strong>. Insieme, lavoriamo per trasformare il nostro sistema economico.</p>
+      </div>
+
+      <div class="bk-bcorp__score fade-up">
+        <h3 class="bk-bcorp__ttl">Il nostro B Impact Score</h3>
+        <div class="bk-bcorp__chart">
+          <svg class="bk-bcorp__donut" viewBox="0 0 200 200" role="img" aria-labelledby="bcorp-donut-t">
+            <title id="bcorp-donut-t">B Impact Score complessivo 86,7, ripartito per area</title>
+            <g transform="rotate(-90 100 100)" fill="none" stroke-width="16">
+              <circle cx="100" cy="100" r="80" stroke="rgba(255,255,255,.06)"/>
+              <circle cx="100" cy="100" r="80" stroke="#D1FFDF" stroke-dasharray="100.56 502.66" stroke-dashoffset="0"/>
+              <circle cx="100" cy="100" r="80" stroke="#33B24A" stroke-dasharray="178.51 502.66" stroke-dashoffset="-103.56"/>
+              <circle cx="100" cy="100" r="80" stroke="#75FF9E" stroke-dasharray="102.30 502.66" stroke-dashoffset="-285.07"/>
+              <circle cx="100" cy="100" r="80" stroke="#7C8776" stroke-dasharray="61.58 502.66" stroke-dashoffset="-390.37"/>
+              <circle cx="100" cy="100" r="80" stroke="#66785C" stroke-dasharray="44.71 502.66" stroke-dashoffset="-454.95"/>
+            </g>
+            <text x="100" y="104" text-anchor="middle" class="bk-bcorp__num">86,7</text>
+            <text x="100" y="128" text-anchor="middle" class="bk-bcorp__lbl">punteggio complessivo</text>
+          </svg>
+          <ul class="bk-bcorp__legend">
+            <li><i style="background:#33B24A"></i><span>Lavoratori</span><b>31,2</b></li>
+            <li><i style="background:#75FF9E"></i><span>Comunità</span><b>18,1</b></li>
+            <li><i style="background:#D1FFDF"></i><span>Governance</span><b>17,8</b></li>
+            <li><i style="background:#7C8776"></i><span>Ambiente</span><b>11,1</b></li>
+            <li><i style="background:#66785C"></i><span>Clienti</span><b>8,2</b></li>
+          </ul>
+        </div>
+        <p class="bk-bcorp__note">La soglia per ottenere la certificazione B Corp è 80 punti.</p>
+      </div>
+
+      <div class="bk-bcorp__world fade-up">
+        <h3 class="bk-bcorp__ttl">I numeri di B Corp nel mondo</h3>
+        <dl class="bk-bcorp__stats">
+          <div><dt>Organizzazioni certificate</dt><dd>10K+</dd></div>
+          <div><dt>Lavoratori e lavoratrici</dt><dd>1 mln</dd></div>
+          <div><dt>Settori imprenditoriali</dt><dd>162</dd></div>
+          <div><dt>Paesi</dt><dd>102</dd></div>
+          <div><dt>Unico obiettivo</dt><dd>1</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+  <!-- ============================================================
+
+     TEAM
+
+     ============================================================ -->
+
+
+
+
+
+
+
+  <!-- ============================================================
+
+     PARTNERSHIPS
+
+     ============================================================ -->
+
+  <section class="section v2-light" aria-label="Partnership">
+
+    <div class="container">
+
+      <div class="sec-label"><span>Partnership</span></div>
+
+      <h2 class="t-h2 pv-partners__ttl fade-up" style="color:var(--off-white)">
+
+        Collaborazioni d'impatto
+
+      </h2>
+
+
+
+      <div class="grid-2 pv-partners fade-up">
+
+        <div>
+
+          <h3 class="t-h3 mb-4" style="color:var(--green-pale); font-size:1.5rem">Partnership Strategiche</h3>
+
+          <p style="color:var(--muted-lt); font-size:1.0625rem; line-height: var(--lh-text)">
+
+            Collaboriamo con aziende e leader di settore per integrare soluzioni ESG all'avanguardia nei processi
+
+            industriali e produttivi.
+
+          </p>
+
+        </div>
+
+        <div>
+
+          <h3 class="t-h3 mb-4" style="color:var(--green-pale); font-size:1.5rem">Partnership Istituzionali</h3>
+
+          <p style="color:var(--muted-lt); font-size:1.0625rem; line-height: var(--lh-text)">
+
+            Partner accademici e istituzionali (Politecnico di Milano, IED, GBC Italia) per garantire rigore scientifico
+
+            e aggiornamento normativo costante.
+
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="section bk-logos bk-logos--partner" id="partner" aria-label="I nostri partners">
+    <div class="container">
+      <div class="sec-label"><span>Partners</span></div>
+      <div class="bk-logos__head">
+        <h2 class="t-h2">Con chi costruiamo</h2>
+        <p class="bk-logos__intro">Aziende, università, enti e reti con cui costruiamo sinergie, standard e pratiche evolute per generare impatti positivi e misurabili su ambiente, persone e territori.</p>
+      </div>
+      <ul class="bk-logos__grid">
+        <li><img style="--s:1.401" src="images/logos/partners/web/b-lab-italy.png" alt="B Lab Italia" loading="lazy"></li>
+        <li><img style="--s:0.912" src="images/logos/partners/web/bb-progetti.png" alt="B&B Progetti" loading="lazy"></li>
+        <li><img style="--s:0.527" src="images/logos/partners/web/circle-group.png" alt="Circle Group" loading="lazy"></li>
+        <li><img style="--s:0.818" src="images/logos/partners/web/crrem.png" alt="CRREM" loading="lazy"></li>
+        <li><img style="--s:0.66" src="images/logos/partners/web/dt4.png" alt="DT4" loading="lazy"></li>
+        <li><img style="--s:0.449" src="images/logos/partners/web/edera.png" alt="EDERA" loading="lazy"></li>
+        <li><img style="--s:0.971" src="images/logos/partners/web/europeanclimatepact-logo.png" alt="European Climate Pact" loading="lazy"></li>
+        <li><img style="--s:0.702" src="images/logos/partners/web/gbc-italia-logo-02.png" alt="Green Building Council Italia" loading="lazy"></li>
+        <li><img style="--s:0.553" src="images/logos/partners/web/ied.svg" alt="IED – Istituto Europeo di Design" loading="lazy"></li>
+        <li><img style="--s:0.564" src="images/logos/partners/web/materiarinnovabile-logo.png" alt="Materia Rinnovabile" loading="lazy"></li>
+        <li><img style="--s:0.506" src="images/logos/partners/web/mindearth.png" alt="MindEarth" loading="lazy"></li>
+        <li><img style="--s:0.475" src="images/logos/partners/web/offsitehub.png" alt="Offsitehub" loading="lazy"></li>
+        <li><img style="--s:0.572" src="images/logos/partners/web/polimi.png" alt="Politecnico di Milano" loading="lazy"></li>
+        <li><img style="--s:0.537" src="images/logos/partners/web/progetto-cmr.svg" alt="Progetto CMR" loading="lazy"></li>
+        <li><img style="--s:0.554" src="images/logos/partners/web/sapienza.png" alt="Sapienza Università di Roma" loading="lazy"></li>
+        <li><img style="--s:0.627" src="images/logos/partners/web/sustainability-makers-logo.png" alt="Sustainability Makers" loading="lazy"></li>
+        <li><img style="--s:0.661" src="images/logos/partners/web/upo.png" alt="Università del Piemonte Orientale" loading="lazy"></li>
+        <li><img style="--s:0.514" src="images/logos/partners/web/unibo-cp.png" alt="Università di Bologna" loading="lazy"></li>
+        <li><img style="--s:0.493" src="images/logos/partners/web/federico-ii.png" alt="Università di Napoli Federico II" loading="lazy"></li>
+      </ul>
+    </div>
+  </section>
+
+
+
+  <!----
+
+        <span style="font-size:0.875rem; font-weight:600; color:var(--muted-dk)">Politecnico<br>di Milano</span>
+
+      </div>
+
+      <div class="logos-grid__item">
+
+        <span style="font-size:0.875rem; font-weight:600; color:var(--muted-dk)">IED Milano</span>
+
+      </div>
+
+      <div class="logos-grid__item">
+
+        <span style="font-size:0.875rem; font-weight:600; color:var(--muted-dk)">GBC Italia</span>
+
+      </div>
+
+      <div class="logos-grid__item">
+
+        <span style="font-size:0.875rem; font-weight:600; color:var(--muted-dk)">B Lab Europe</span>
+
+      </div>
+
+      <div class="logos-grid__item">
+
+        <span style="font-size:0.875rem; font-weight:600; color:var(--muted-dk)">USGBC</span>
+
+      </div>
+
+      <div class="logos-grid__item">
+
+        <span style="font-size:0.875rem; font-weight:600; color:var(--muted-dk)">BREEAM UKGBC</span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  -->
+
+
+
+  <!-- ============================================================
+
+     GOVERNANCE REPORTS
+
+     ============================================================ -->
+
+  <section class="section th-cream v2-light" id="reports" aria-label="Archivio Documenti di Governance">
+
+    <div class="container">
+
+      <div class="sec-label sec-label--lt"><span>Governance</span></div>
+
+      <h2 class="t-h2 mb-8 fade-up">
+
+        Documenti di<br>Governance
+
+      </h2>
+
+
+
+      <!-- Relazioni d'Impatto -->
+
+      <div class="gov-sub-section fade-up" id="sec-relazioni" style="margin-top:0;padding-top:0;border-top:none">
+
+        <div class="gov-sub-section__header">
+
+          <img src="images/icone-eetra/prova/relazioni-lt.svg" alt="" width="24" height="24"
+
+            class="gov-sub-section__icon">
+
+          <div>
+
+            <div class="gov-sub-section__title">Relazioni d'Impatto</div>
+
+            <div class="gov-sub-section__desc">I report annuali che documentano l'impatto generato da EETRA.</div>
+
+          </div>
+
+        </div>
+
+        <div class="gov-doc-row" id="reports-relazioni">
+
+          <!-- Populated by governance-manager.js -->
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Codice Etico -->
+
+      <div class="gov-sub-section fade-up" id="sec-codice-etico">
+
+        <div class="gov-sub-section__header">
+
+          <img src="images/icone-eetra/prova/codice-etico-lt.svg" alt="" width="24" height="24"
+
+            class="gov-sub-section__icon">
+
+          <div>
+
+            <div class="gov-sub-section__title">Codice Etico</div>
+
+            <div class="gov-sub-section__desc">Principi e valori che guidano la condotta aziendale di EETRA.</div>
+
+          </div>
+
+        </div>
+
+        <div class="gov-doc-row" id="reports-codice-etico">
+
+          <!-- Populated by governance-manager.js -->
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Politica Mobilità -->
+
+      <div class="gov-sub-section fade-up" id="sec-mobilita">
+
+        <div class="gov-sub-section__header">
+
+          <img src="images/icone-eetra/prova/mobilita-lt.svg" alt="" width="24" height="24" class="gov-sub-section__icon">
+
+          <div>
+
+            <div class="gov-sub-section__title">Politica Mobilità Sostenibile</div>
+
+            <div class="gov-sub-section__desc">Le linee guida EETRA per una mobilità aziendale a basso impatto.</div>
+
+          </div>
+
+        </div>
+
+        <div class="gov-doc-row" id="reports-mobilita">
+
+          <!-- Populated by governance-manager.js -->
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Politica DE&I -->
+
+      <div class="gov-sub-section fade-up" id="sec-parita">
+
+        <div class="gov-sub-section__header">
+
+          <img src="images/icone-eetra/prova/inclusione-lt.svg" alt="" width="24" height="24"
+
+            class="gov-sub-section__icon">
+
+          <div>
+
+            <div class="gov-sub-section__title">Politica DE&amp;I</div>
+
+            <div class="gov-sub-section__desc">Diversità, equità e inclusione: il nostro impegno documentato.</div>
+
+          </div>
+
+        </div>
+
+        <div class="gov-doc-row" id="reports-parita">
+
+          <!-- Populated by governance-manager.js -->
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Custom governance sections (dynamic) -->
+
+      <div id="gov-custom-sections-container"></div>
+
+
+
+    </div>
+
+  </section>
+
+  <script src="js/governance-manager.js"></script>
+
+  <script>
+
+    (async function () {
+
+      // Helper: make a dynamically inserted element visible.
+
+      // Uses the scroll-reveal observer if already set up (main.js loaded),
+
+      // or forces it visible immediately as a fallback (main.js not yet loaded).
+
+      function observeOrShow(el) {
+
+        if (!el) return;
+
+        if (window.revealObserver) {
+
+          window.revealObserver.observe(el);
+
+        } else {
+
+          // main.js hasn't run yet — show directly so it's not stuck at opacity:0
+
+          el.classList.add('visible');
+
+        }
+
+      }
+
+
+
+      // Helper: render compact row items with cover thumbnail + latest badge
+
+      async function renderCompactSection(sectionKey, containerId) {
+
+        const el = document.getElementById(containerId);
+
+        if (!el) return;
+
+        const docs = await GM.getDocs(sectionKey);
+
+        if (!window.__gmDocs) window.__gmDocs = {};
+
+        docs.forEach(d => { window.__gmDocs[d.id] = d; });
+
+        if (!docs.length) {
+
+          el.innerHTML = `<div class="gov-doc-empty"><img class="gov-doc-empty__icon" src="images/icone-eetra/prova/documento-dk.svg" alt="" width="18" height="18">Nessun documento pubblicato in questa sezione.</div>`;
+
+          return;
+
+        }
+
+        el.innerHTML = docs.map(d => {
+
+          const hasPdf = d.pdfId || d.pdfPath;
+
+          const coverHtml = d.coverDataUrl
+
+            ? `<div class="gov-doc-item__cover"><img src="${d.coverDataUrl}" alt="Copertina ${d.titolo || ''}"></div>`
+
+            : `<div class="gov-doc-item__cover">
+
+                <div class="gov-doc-item__cover-placeholder">
+
+                  ${d.anno ? `<span class="gov-doc-item__cover-year">${d.anno}</span>` : '<img src="images/icone-eetra/prova/documento-dk.svg" alt="" width="24" height="24">'}
+
+                </div>
+
+                <div class="gov-doc-item__cover-bar"></div>
+
+               </div>`;
+
+          const latestBadge = d.isLatest ? `<span class="gov-latest-badge">Più recente</span>` : '';
+
+          const btnHtml = hasPdf
+
+            ? `<button class="btn btn-outline gov-doc-item__btn" style="padding:0.5rem 1rem;font-size:0.8rem" onclick="GM.downloadDoc(window.__gmDocs['${d.id}'])">Download <span class="arrow">→</span></button>`
+
+            : `<button class="btn btn-outline gov-doc-item__btn" disabled style="padding:0.5rem 1rem;font-size:0.8rem;opacity:0.4;cursor:not-allowed">PDF non disponibile</button>`;
+
+          return `<article class="gov-doc-item" data-id="${d.id}">
+
+            ${coverHtml}
+
+            <div class="gov-doc-item__info">
+
+              <div class="gov-doc-item__title">${d.titolo || ''}</div>
+
+              <div class="gov-doc-item__desc">${d.descrizione || ''}</div>
+
+            </div>
+
+            <div class="gov-doc-item__side${d.isLatest ? ' gov-doc-item__side--latest' : ''}">
+
+              ${latestBadge}
+
+              ${btnHtml}
+
+            </div>
+
+          </article>`;
+
+        }).join('');
+
+      }
+
+
+
+      // Render fixed sections
+
+      await renderCompactSection('relazioni', 'reports-relazioni');
+
+      await renderCompactSection('codice-etico', 'reports-codice-etico');
+
+      await renderCompactSection('mobilita', 'reports-mobilita');
+
+      await renderCompactSection('parita', 'reports-parita');
+
+
+
+      // Render custom governance sections
+
+      try {
+
+        const customSections = await GM.getCustomSections();
+
+        const customContainer = document.getElementById('gov-custom-sections-container');
+
+        if (customContainer && customSections.length) {
+
+          for (const cs of customSections) {
+
+            const secId = 'gov-custom-' + cs.id;
+
+            const rowId = 'gov-custom-row-' + cs.id;
+
+            const icon = cs.icon || '<img src="images/icone-eetra/prova/cartella-dk.svg" alt="" width="24" height="24">';
+
+            customContainer.insertAdjacentHTML('beforeend', `
+
+              <div class="gov-sub-section fade-up" id="${secId}">
+
+                <div class="gov-sub-section__header">
+
+                  <span class="gov-sub-section__icon">${icon}</span>
+
+                  <div>
+
+                    <div class="gov-sub-section__title">${cs.titolo || cs.label}</div>
+
+                    <div class="gov-sub-section__desc">${cs.descrizione || ''}</div>
+
+                  </div>
+
+                </div>
+
+                <div class="gov-doc-row" id="${rowId}"></div>
+
+              </div>`);
+
+            // Register with scroll-reveal observer (or show immediately as fallback)
+
+            observeOrShow(document.getElementById(secId));
+
+            // Render custom docs inside this section
+
+            const rowEl = document.getElementById(rowId);
+
+            const customDocs = await GM.getCustomDocs(cs.slug);
+
+            if (!window.__gmDocs) window.__gmDocs = {};
+
+            customDocs.forEach(d => { window.__gmDocs[d.id] = d; });
+
+            if (!customDocs.length) {
+
+              rowEl.innerHTML = `<div class="gov-doc-empty"><img class="gov-doc-empty__icon" src="images/icone-eetra/prova/documento-dk.svg" alt="" width="18" height="18">Nessun documento pubblicato in questa sezione.</div>`;
+
+            } else {
+
+              rowEl.innerHTML = customDocs.map(d => {
+
+                const hasPdf = d.pdfId || d.pdfPath;
+
+                const yearOrIcon = d.anno
+
+                  ? `<div class="gov-doc-item__year">${d.anno}</div>`
+
+                  : `<div class="gov-doc-item__year gov-doc-item__year--icon"><img src="images/icone-eetra/prova/documento-dk.svg" alt="" width="28" height="28"></div>`;
+
+                const btnHtml = hasPdf
+
+                  ? `<button class="btn btn-outline gov-doc-item__btn" style="padding:0.5rem 1rem;font-size:0.8rem" onclick="GM.downloadDoc(window.__gmDocs['${d.id}'])">Download <span class="arrow">→</span></button>`
+
+                  : `<button class="btn btn-outline gov-doc-item__btn" disabled style="padding:0.5rem 1rem;font-size:0.8rem;opacity:0.4;cursor:not-allowed">PDF non disponibile</button>`;
+
+                return `<article class="gov-doc-item" data-id="${d.id}">
+
+                  ${yearOrIcon}
+
+                  <div class="gov-doc-item__info">
+
+                    <div class="gov-doc-item__title">${d.titolo || ''}</div>
+
+                    <div class="gov-doc-item__desc">${d.descrizione || ''}</div>
+
+                  </div>
+
+                  ${btnHtml}
+
+                </article>`;
+
+              }).join('');
+
+            }
+
+          }
+
+        }
+
+      } catch (err) {
+
+        console.error('Errore nel caricamento delle sezioni custom:', err);
+
+      }
+
+    })();
+
+  </script>
+
+
+
+  
+
+  <!-- ============================================================
+
+     CTA
+
+     ============================================================ -->
+
+  <section class="section-xl cta-sec v2-cta" aria-label="Contatta EETRA">
+
+    <div class="cta-sec__bg" aria-hidden="true"></div>
+
+    <div class="container cta-sec__content">
+
+      <h2 class="cta-sec__title fade-up">
+
+        Vuoi collaborare con noi?
+
+      </h2>
+
+      <p class="cta-sec__sub fade-up delay-1">
+
+        Contatta il team EETRA per una prima consulenza gratuita. Valutiamo insieme il percorso ESG più adatto
+
+        alla tua azienda.
+
+      </p>
+
+      <div class="cta-sec__btns fade-up delay-2">
+
+        <a href="contatti-prova.html" class="btn btn-primary">Contattaci <span class="arrow">→</span></a>
+
+        <a href="servizi-split-prova.html" class="btn btn-outline">Scopri i servizi</a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- FOOTER -->
+
+  <footer class="footer" role="contentinfo">
+
+    <div class="container">
+
+      <div class="footer__grid">
+
+
+
+        <!-- Col 1: Logo + Info -->
+
+        <div>
+
+          <img src="images/logos/eetra/graphiche-singole-02.png" alt="EETRA" class="footer__logo-img"
+
+            onerror="this.onerror=null;this.src='images/logos/eetra/eetra-logo.png'">
+
+          <p class="footer__tagline">
+
+            Società di consulenza ESG certificata B Corp. Guidiamo aziende e PMI nella transizione rigenerativa.
+
+          </p>
+
+          <div class="footer__contact-row">
+
+            <img src="images/icone-eetra/prova/luogo-dk.svg" alt="" style="width:16px;height:16px;flex-shrink:0">
+
+            <span>Via Sansovino 23, 20133 Milano</span>
+          </div>
+
+          <div class="footer__contact-row">
+
+            <img src="images/icone-eetra/prova/luogo-dk.svg" alt="" style="width:16px;height:16px;flex-shrink:0">
+
+            <span>Viale Regina Margherita 33, 09125 Cagliari</span>
+
+          </div>
+
+          <div class="footer__contact-row">
+
+            <img src="images/icone-eetra/prova/mail-dk.svg" alt="" style="width:16px;height:16px;flex-shrink:0">
+
+            <a href="mailto:info@eetra.it">info@eetra.it</a>
+
+          </div>
+
+          <div class="footer__contact-row">
+
+            <img src="images/icone-eetra/prova/telefono-dk.svg" alt="" style="width:16px;height:16px;flex-shrink:0">
+
+            <a href="tel:+390225565011">+39 02 25565011</a>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- Col 2: Navigation -->
+
+        <div>
+
+          <p class="footer__col-ttl">Navigazione</p>
+
+          <nav class="footer__nav" aria-label="Footer navigation">
+
+            <a href="chi-siamo-prova.html">Chi siamo</a>
+
+            <a href="servizi-split-prova.html">Servizi ESG</a>
+
+            <a href="news-prova.html">News</a>
+
+            <a href="contatti-prova.html">Contatti</a>
+
+          </nav>
+
+        </div>
+
+
+
+        <!-- Col 3: Servizi -->
+
+        <div>
+
+          <p class="footer__col-ttl">Servizi principali</p>
+
+          <nav class="footer__nav" aria-label="Footer servizi">
+
+            <a href="servizi-split-prova.html#company-atlas">Company Atlas</a>
+
+            <a href="servizi-split-prova.html#positive-impact">Positive Impact</a>
+
+            <a href="servizi-split-prova.html#environmental-intelligence">Environmental Intelligence</a>
+
+            <a href="servizi-split-prova.html#innovation-engine">Innovation Engine</a>
+
+          </nav>
+
+        </div>
+
+
+
+        <!-- Col 4: Certificazioni -->
+
+        <div>
+
+          <p class="footer__col-ttl">Certificazioni</p>
+
+          <div class="footer__cert-row">
+
+            <img class="footer__cert-img"
+
+              src="images/logos/certifications/b-corp-bianco.png" alt="B Corp Certified">
+
+            <img class="footer__cert-img footer__cert-img--wide" src="images/logos/certifications/dnv-uni-pdr125-bianco.png" alt="Certificazione DNV UNI/PdR 125:2022 Parità di genere" width="1150" height="552">
+
+          </div>
+
+          <p style="font-size:0.8375rem; margin-top:1.25rem; line-height: var(--lh-text); color:var(--muted-lt)">
+
+            EETRA Srl SB — Società Benefit<br>         
+            P.IVA e C.F. 11669200963<br>
+            REA MI-2618110
+          </p>
+
+        </div>
+
+
+
+      </div>
+
+
+
+      <!-- Bottom bar -->
+
+      <div class="footer__bottom">
+
+        <span class="footer__copy">© 2026 EETRA Srl SB — Tutti i diritti riservati</span>
+
+        <div class="footer__legal">
+
+          <a href="#">Privacy Policy</a>
+
+          <a href="#">Cookie Policy</a>
+
+          <a href="#">Note legali</a>
+
+        </div>
+
+      </div>
+
+      <div class="v2-footer-mark" aria-hidden="true"><img src="images/logos/eetra/graphiche-singole-02.png" alt=""></div>
+    </div>
+
+  </footer>
+
+
+
+  <script src="js/main.js"></script>
+
+
+
+  <script>
+
+    function handleDownload(e, year) {
+
+      var link = document.getElementById('download-' + year);
+
+      if (!link || link.getAttribute('href') === '#') {
+
+        e.preventDefault();
+
+        alert('Il PDF della Relazione d\'Impatto ' + year + ' non è ancora stato caricato. Contattaci a info@eetra.it per riceverlo.');
+
+      }
+
+    }
+
+  </script>
+
+  <script src="js/prova.js"></script>
+
+</body>
+
+
+
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+
+<html lang="it">
+
+
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>[PROVA] News | News ESG, Storie e Aggiornamenti Normativi | EETRA</title>
+
+  <meta name="description"
+
+    content="EETRA Impact raccoglie news ESG, aggiornamenti CSRD/ESRS, case study di impatto positivo e storie di trasformazione rigenerativa di aziende e territori italiani.">
+
+  <link rel="preload" href="fonts/ronzino-regular.otf" as="font" type="font/otf" crossorigin>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/prova.css">
+  <link rel="alternate" type="application/rss+xml" title="EETRA — News ESG" href="rss.php">
+
+  <link rel="icon" type="image/png" href="images/logos/eetra/graphiche-singole-01.png">
+
+  <style>
+
+    .impact-card-wrap {
+
+      transition: opacity 0.3s ease;
+
+    }
+
+
+
+    @media (max-width:768px) {
+
+      .filter-bar {
+
+        gap: 0.375rem;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+
+<body class="prova v2 bk">
+
+
+
+  <!-- NAV -->
+
+  <nav class="nav" id="nav" role="navigation">
+
+    <div class="nav__inner">
+
+      <a href="index-prova.html" class="nav__logo"><img src="images/logos/eetra/bcorp-logo-bianco.svg" alt="EETRA logo"></a>
+
+      <ul class="nav__links" role="list">
+
+        <li><a href="chi-siamo-prova.html" class="nav__link">Chi siamo</a></li>
+
+        <li><a href="servizi-split-prova.html" class="nav__link">Servizi</a></li>
+
+        <li><a href="news-prova.html" class="nav__link active">News</a></li>
+
+        <li><a href="contatti-prova.html" class="nav__link">Contatti</a></li>
+
+      </ul>
+
+      <a href="contatti-prova.html" class="btn btn-primary nav__cta">Contattaci</a>
+
+      <button class="nav__hamburger" id="hamburger"
+
+        aria-label="Apri menu"><span></span><span></span><span></span></button>
+
+    </div>
+
+  </nav>
+
+  <div class="nav__mobile" id="mobileMenu">
+
+    <a href="chi-siamo-prova.html" class="nav__mobile-link">Chi siamo</a>
+
+    <a href="servizi-split-prova.html" class="nav__mobile-link">Servizi</a>
+
+    <a href="news-prova.html" class="nav__mobile-link">News</a>
+
+    <a href="contatti-prova.html" class="nav__mobile-link">Contatti</a>
+
+    <div class="nav__mobile-cta"><a href="contatti-prova.html" class="btn btn-primary">Contattaci</a></div>
+
+  </div>
+
+
+
+  <!-- PAGE HERO -->
+
+  <section class="page-hero bk-head">
+
+    <div class="container">
+
+      <div class="sec-label sec-label--lt"><span>News ESG</span></div>
+
+      <h1 class="page-hero__title fade-up">
+
+        News ESG, aggiornamenti normativi e storie di rigenerazione aziendale
+
+      </h1>
+
+      <p class="page-hero__sub fade-up delay-1">
+
+        Articoli di approfondimento, aggiornamenti su CSRD, ESRS, CBAM e case study di aziende italiane che hanno
+
+        intrapreso con successo il percorso ESG.
+
+      </p>
+
+    </div>
+
+  </section>
+
+  <figure class="bk-head-media"><img src="images/sections/prova/cp/germoglio-cielo.jpg" alt=""></figure>
+
+
+
+  <!-- ============================================================
+
+     ARTICLES GRID WITH FILTER
+
+     ============================================================ -->
+
+  <section class="section th-cream" aria-label="Tutti gli articoli News">
+
+    <div class="container">
+
+      <div class="flex-between mb-6" style="flex-wrap:wrap; gap:1.5rem">
+
+        <div>
+
+          <div class="sec-label"><span>Tutti gli articoli</span></div>
+
+          <h2 class="t-h2" style="color:var(--dark)">Approfondimenti ESG</h2>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Filter bar — slugs match post.catSlug generated in gestione-sito.html -->
+
+      <div class="filter-bar" role="group" aria-label="Filtra articoli per categoria">
+
+        <button class="filter-btn active" data-filter="all">Tutti</button>
+
+        <button class="filter-btn" data-filter="csrd-esrs">CSRD &amp; ESRS</button>
+
+        <button class="filter-btn" data-filter="esg-reporting">ESG Reporting</button>
+
+        <button class="filter-btn" data-filter="carbon-footprint">Carbon Footprint</button>
+
+        <button class="filter-btn" data-filter="certificazioni">Certificazioni</button>
+
+        <button class="filter-btn" data-filter="formazione-esg">Formazione ESG</button>
+
+        <button class="filter-btn" data-filter="news">News</button>
+
+        <button class="filter-btn" data-filter="case-study">Case Study</button>
+
+      </div>
+
+
+
+      <!-- Dynamic articles grid — filled by blog-manager.js -->
+
+      <div class="grid-3" id="articlesGrid">
+
+        <div class="impact-card" style="opacity:0.4;pointer-events:none">
+
+          <div class="impact-card__body">
+
+            <span class="impact-card__cat">Caricamento…</span>
+
+            <h3 class="impact-card__title" style="height:1.2rem;background:var(--border-lt);border-radius:4px"></h3>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+    </div>
+
+  </section>
+
+  <!-- LINKEDIN: posts chosen in gestione-sito.html (api/linkedin.php); hidden while there are none -->
+  <section class="section bk-linkedin" id="linkedin" aria-label="Da LinkedIn" hidden>
+    <div class="container">
+      <div class="sec-label"><span>Da LinkedIn</span></div>
+      <div class="bk-linkedin__head">
+        <h2 class="t-h2">Gli ultimi post</h2>
+        <a class="v2-link" href="https://www.linkedin.com/company/42906742/" target="_blank" rel="noopener"><svg class="li-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> Seguici su LinkedIn <span class="arrow">→</span></a>
+      </div>
+      <div class="bk-linkedin__grid" id="liGrid"></div>
+      <!-- automatic widget (Elfsight, SociableKIT…): paste its code here and remove the grid above -->
+    </div>
+  </section>
+
+
+
+  
+
+
+
+
+
+
+
+  <!-- CTA -->
+
+  <section class="section-xl cta-sec v2-cta">
+
+    <div class="cta-sec__bg" aria-hidden="true"></div>
+
+    <div class="container cta-sec__content">
+
+      <h2 class="cta-sec__title fade-up">Vuoi saperne di più?</h2>
+
+      <p class="cta-sec__sub fade-up delay-1">Contattaci per una consulenza ESG o iscriviti alla nostra newsletter per
+
+        ricevere aggiornamenti normativi direttamente nella tua inbox.</p>
+
+      <div class="cta-sec__btns fade-up delay-2">
+
+        <a href="contatti-prova.html" class="btn btn-primary">Richiedi consulenza <span class="arrow">→</span></a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- FOOTER -->
+
+  <footer class="footer" role="contentinfo">
+
+    <div class="container">
+
+      <div class="footer__grid">
+
+
+
+        <!-- Col 1: Logo + Info -->
+
+        <div>
+
+          <img src="images/logos/eetra/graphiche-singole-02.png" alt="EETRA" class="footer__logo-img"
+
+            onerror="this.onerror=null;this.src='images/logos/eetra/eetra-logo.png'">
+
+          <p class="footer__tagline">
+
+            Società di consulenza ESG certificata B Corp. Guidiamo aziende e PMI nella transizione rigenerativa.
+
+          </p>
+
+          <div class="footer__contact-row">
+
+            <img src="images/icone-eetra/prova/luogo-dk.svg" alt="" style="width:16px;height:16px;flex-shrink:0">
+
+            <span>Via Sansovino 23, 20133 Milano</span>
+          </div>
+
+          <div class="footer__contact-row">
+
+            <img src="images/icone-eetra/prova/luogo-dk.svg" alt="" style="width:16px;height:16px;flex-shrink:0">
+
+            <span>Viale Regina Margherita 33, 09125 Cagliari</span>
+
+          </div>
+
+          <div class="footer__contact-row">
+
+            <img src="images/icone-eetra/prova/mail-dk.svg" alt="" style="width:16px;height:16px;flex-shrink:0">
+
+            <a href="mailto:info@eetra.it">info@eetra.it</a>
+
+          </div>
+
+          <div class="footer__contact-row">
+
+            <img src="images/icone-eetra/prova/telefono-dk.svg" alt="" style="width:16px;height:16px;flex-shrink:0">
+
+            <a href="tel:+390225565011">+39 02 25565011</a>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- Col 2: Navigation -->
+
+        <div>
+
+          <p class="footer__col-ttl">Navigazione</p>
+
+          <nav class="footer__nav" aria-label="Footer navigation">
+
+            <a href="chi-siamo-prova.html">Chi siamo</a>
+
+            <a href="servizi-split-prova.html">Servizi ESG</a>
+
+            <a href="news-prova.html">News</a>
+
+            <a href="contatti-prova.html">Contatti</a>
+
+          </nav>
+
+        </div>
+
+
+
+        <!-- Col 3: Servizi -->
+
+        <div>
+
+          <p class="footer__col-ttl">Servizi principali</p>
+
+          <nav class="footer__nav" aria-label="Footer servizi">
+
+            <a href="servizi-split-prova.html#company-atlas">Company Atlas</a>
+
+            <a href="servizi-split-prova.html#positive-impact">Positive Impact</a>
+
+            <a href="servizi-split-prova.html#environmental-intelligence">Environmental Intelligence</a>
+
+            <a href="servizi-split-prova.html#innovation-engine">Innovation Engine</a>
+
+          </nav>
+
+        </div>
+
+
+
+        <!-- Col 4: Certificazioni -->
+
+        <div>
+
+          <p class="footer__col-ttl">Certificazioni</p>
+
+          <div class="footer__cert-row">
+
+            <img class="footer__cert-img"
+
+              src="images/logos/certifications/b-corp-bianco.png" alt="B Corp Certified">
+
+            <img class="footer__cert-img footer__cert-img--wide" src="images/logos/certifications/dnv-uni-pdr125-bianco.png" alt="Certificazione DNV UNI/PdR 125:2022 Parità di genere" width="1150" height="552">
+
+          </div>
+
+          <p style="font-size:0.8375rem; margin-top:1.25rem; line-height:var(--lh-text); color:var(--muted-lt)">
+
+            EETRA Srl SB — Società Benefit<br>         
+            P.IVA e C.F. 11669200963<br>
+            REA MI-2618110
+          </p>
+
+        </div>
+
+
+
+      </div>
+
+
+
+      <!-- Bottom bar -->
+
+      <div class="footer__bottom">
+
+        <span class="footer__copy">© 2026 EETRA Srl SB — Tutti i diritti riservati</span>
+
+        <div class="footer__legal">
+
+          <a href="#">Privacy Policy</a>
+
+          <a href="#">Cookie Policy</a>
+
+          <a href="#">Note legali</a>
+
+        </div>
+
+      </div>
+
+      <div class="v2-footer-mark" aria-hidden="true"><img src="images/logos/eetra/graphiche-singole-02.png" alt=""></div>
+    </div>
+
+  </footer>
+
+
+
+  <script src="js/blog-manager.js"></script>
+
+  <script>
+
+    /* ── Load posts (renderInto auto-inits the reader modal) ── */
+
+    BM.renderInto('articlesGrid');
+
+
+
+    /* ── Filter buttons ── */
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+
+      btn.addEventListener('click', () => {
+
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+
+        btn.classList.add('active');
+
+        const cat = btn.dataset.filter;
+
+        BM.renderInto('articlesGrid', { filterCat: cat === 'all' ? null : cat });
+
+      });
+
+    });
+
+  </script>
+
+  <script src="js/main.js"></script>
+
+  <script>
+    /* PROVA: LinkedIn posts in the official LinkedIn embed */
+    fetch('api/linkedin.php').then(r => r.ok ? r.json() : { posts: [] }).then(({ posts }) => {
+      const sec = document.getElementById('linkedin'), grid = document.getElementById('liGrid');
+      if (!posts || !posts.length) return;
+      grid.innerHTML = posts.slice(0, 6).map(p =>
+        `<div class="bk-linkedin__item"><iframe src="https://www.linkedin.com/embed/feed/update/${encodeURIComponent(p.urn).replace(/%3A/g, ':')}" title="Post LinkedIn di EETRA" loading="lazy" allowfullscreen></iframe></div>`
+      ).join('');
+      sec.hidden = false;
+    }).catch(() => {});
+  </script>  <script src="js/prova.js"></script>
+
+</body>
+
+
+
+</html>
